@@ -1,0 +1,13 @@
+name: content_schema
+description: Typed content and config models, parsing and validation. Pure Dart.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dev_dependencies:
+  test: ^1.32.0
+  very_good_analysis: ^11.1.0

@@ -1,0 +1,148 @@
+{
+  "questions": [
+    {
+      "id": "p1",
+      "area": "basics",
+      "prompt": "A share of a company means…",
+      "options": [
+        "A loan you give the company",
+        "Part-ownership of the company",
+        "A fixed deposit"
+      ],
+      "correctIndex": 1,
+      "why": "A share is part-ownership."
+    },
+    {
+      "id": "p2",
+      "area": "basics",
+      "prompt": "Delivery shares, after settlement, sit in the…",
+      "options": [
+        "Trading account",
+        "Demat account",
+        "Exchange lobby"
+      ],
+      "correctIndex": 1,
+      "why": "Demat holds shares."
+    },
+    {
+      "id": "p3",
+      "area": "basics",
+      "prompt": "T+1 settlement means…",
+      "options": [
+        "Same second",
+        "Next working day",
+        "Next year"
+      ],
+      "correctIndex": 1,
+      "why": "T+1 is the next working day."
+    },
+    {
+      "id": "p4",
+      "area": "charts",
+      "prompt": "On a candlestick, a long upper wick usually shows…",
+      "options": [
+        "Price was pushed down from the high",
+        "High trading volume",
+        "A dividend"
+      ],
+      "correctIndex": 0,
+      "why": "The upper wick marks a high that price did not hold."
+    },
+    {
+      "id": "p5",
+      "area": "charts",
+      "prompt": "Volume well above its average on a rise suggests…",
+      "options": [
+        "Fewer participants",
+        "Stronger participation",
+        "A dividend"
+      ],
+      "correctIndex": 1,
+      "why": "Higher volume means more participation."
+    },
+    {
+      "id": "p6",
+      "area": "charts",
+      "prompt": "A 1-minute chart, for a beginner, is mostly…",
+      "options": [
+        "The only timeframe that matters",
+        "Noise compared with higher timeframes",
+        "A SEBI report"
+      ],
+      "correctIndex": 1,
+      "why": "Very short timeframes are noisy."
+    },
+    {
+      "id": "p7",
+      "area": "structure",
+      "prompt": "Support is…",
+      "options": [
+        "A zone where price has stopped falling before",
+        "A guaranteed floor",
+        "A broker fee"
+      ],
+      "correctIndex": 0,
+      "why": "Support is a zone of prior reaction, not a guarantee."
+    },
+    {
+      "id": "p8",
+      "area": "structure",
+      "prompt": "P/E compares…",
+      "options": [
+        "Price with earnings",
+        "Volume with open interest",
+        "A dividend with GST"
+      ],
+      "correctIndex": 0,
+      "why": "P/E is price relative to earnings."
+    },
+    {
+      "id": "p9",
+      "area": "structure",
+      "prompt": "A double top is a…",
+      "options": [
+        "Guaranteed reversal",
+        "Possible reversal pattern that can fail",
+        "Corporate action"
+      ],
+      "correctIndex": 1,
+      "why": "Patterns are probabilities, not promises."
+    },
+    {
+      "id": "p10",
+      "area": "fno",
+      "prompt": "A call option gives the buyer…",
+      "options": [
+        "An obligation to buy",
+        "A right, not an obligation, to buy",
+        "A fixed deposit"
+      ],
+      "correctIndex": 1,
+      "why": "The buyer of an option has a right. The seller has an obligation."
+    },
+    {
+      "id": "p11",
+      "area": "fno",
+      "prompt": "In an option chain, heavy Call OI at a strike above spot often acts as…",
+      "options": [
+        "Support",
+        "Resistance",
+        "A split"
+      ],
+      "correctIndex": 1,
+      "why": "Heavy call OI above spot is often read as resistance. It is context, not a guarantee."
+    },
+    {
+      "id": "p12",
+      "area": "fno",
+      "prompt": "SEBI's study of retail F&O traders found that…",
+      "options": [
+        "Most made profits",
+        "Most lost money",
+        "Losses are refunded"
+      ],
+      "correctIndex": 1,
+      "why": "Most retail F&O traders in the study lost money. Leverage is risky."
+    }
+  ]
+}

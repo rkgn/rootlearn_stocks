@@ -1,0 +1,20 @@
+# RootLearn - Stocks native splash. Run from the Flutter project root:
+#   dart run flutter_native_splash:create
+# Copy splash/ into the project as assets/brand/splash/ first.
+# Light theme is awaiting approval; dark is the default.
+flutter_native_splash:
+  color: "#F7F4EC"
+  image: assets/brand/splash/splash-logo-light-1152.png
+  color_dark: "#070B14"
+  image_dark: assets/brand/splash/splash-logo-dark-1152.png
+  fullscreen: false
+  android_gravity: center
+  ios_content_mode: center
+  web: false
+  android_12:
+    image: assets/brand/splash/android12-icon-light-1152.png
+    icon_background_color: "#F7F4EC"
+    color: "#F7F4EC"
+    image_dark: assets/brand/splash/android12-icon-dark-1152.png
+    icon_background_color_dark: "#0E1524"
+    color_dark: "#070B14"

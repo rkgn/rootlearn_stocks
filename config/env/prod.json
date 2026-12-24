@@ -1,0 +1,6 @@
+{
+  "ENV_NAME": "prod",
+  "LOG_LEVEL": "warn",
+  "DEBUG_GALLERY": false,
+  "FIREBASE_ENABLED": true
+}

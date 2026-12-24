@@ -1,0 +1,16 @@
+name: market_engine
+description: Pure-Dart synthetic market engine. Seeded candles, regimes, patterns, volume and timeframe aggregation.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dependencies:
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.32.0
+  very_good_analysis: ^11.1.0

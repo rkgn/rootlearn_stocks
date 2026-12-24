@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "appName": "RootLearn – Stocks",
+    "packageId": "com.rootlearn.stocks",
+    "locale": "en-IN",
+    "currencySymbol": "₹",
+    "themeMode": "dark",
+    "contentPackIds": ["phase1_core", "phase2_fno_oi"]
+  },
+  "flags": {
+    "connectivityGate": true,
+    "remoteContentManifest": false,
+    "ads": false,
+    "analytics": true,
+    "crashReporting": true,
+    "webFeatures": false,
+    "reviewVault": true,
+    "dailyChallenge": true,
+    "debugGallery": true
+  },
+  "connectivity": {
+    "policy": "required",
+    "probeUrl": "https://www.gstatic.com/generate_204",
+    "timeoutMs": 4000,
+    "gracePeriodMs": 5000,
+    "recheckIntervalMs": 4000
+  },
+  "curriculum": {
+    "modules": [
+      {"id": "M1", "phase": 1, "title": "Stock Market Basics for Absolute Beginners", "lessonCount": 12, "requiresFnoConfirmation": false},
+      {"id": "M2", "phase": 1, "title": "Market Mechanics & Order Execution", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M3", "phase": 1, "title": "Reading Price & Candlesticks", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M4", "phase": 1, "title": "Volume & Conviction", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M5", "phase": 1, "title": "Multi-Timeframe Analysis", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M6", "phase": 1, "title": "Market Structure, Support & Resistance", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M7", "phase": 1, "title": "Chart Patterns & Fake-Outs", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M8", "phase": 1, "title": "Core Indicators Without Clutter", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M9", "phase": 1, "title": "Fundamentals I: Reading Financial Statements", "lessonCount": 6, "requiresFnoConfirmation": false},
+      {"id": "M10", "phase": 1, "title": "Fundamentals II: Ratios, Valuation & Red Flags", "lessonCount": 8, "requiresFnoConfirmation": false},
+      {"id": "M11", "phase": 1, "title": "Risk Management & Event Risk", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M12", "phase": 2, "title": "F&O Foundations & Leverage Risk", "lessonCount": 4, "requiresFnoConfirmation": true},
+      {"id": "M13", "phase": 2, "title": "Reading the Option Chain", "lessonCount": 4, "requiresFnoConfirmation": true},
+      {"id": "M14", "phase": 2, "title": "The Four OI Buildups", "lessonCount": 4, "requiresFnoConfirmation": true},
+      {"id": "M15", "phase": 2, "title": "Traps, Scams & Finfluencer Red Flags", "lessonCount": 4, "requiresFnoConfirmation": false},
+      {"id": "M16", "phase": 2, "title": "Capstone: Market Replay & Decode the Tip", "lessonCount": 3, "requiresFnoConfirmation": false}
+    ]
+  }
+}

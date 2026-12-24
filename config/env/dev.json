@@ -1,0 +1,6 @@
+{
+  "ENV_NAME": "dev",
+  "LOG_LEVEL": "debug",
+  "DEBUG_GALLERY": true,
+  "FIREBASE_ENABLED": false
+}

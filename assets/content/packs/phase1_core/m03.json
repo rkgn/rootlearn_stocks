@@ -1,0 +1,240 @@
+{
+  "moduleId": "M3",
+  "title": "Reading Price & Candlesticks",
+  "lessonCount": 4,
+  "lessons": [
+    {
+      "id": "m3-l1",
+      "moduleId": "M3",
+      "index": 1,
+      "title": "OHLC anatomy (body vs wick)",
+      "outcome": "Name open, high, low and close and describe the session from one candle.",
+      "cards": [
+        {
+          "id": "m3-l1-c1",
+          "kind": "sessionBuilder",
+          "kicker": "BUILD A CANDLE",
+          "title": "Drag through one session",
+          "seed": 5150
+        },
+        {
+          "id": "m3-l1-c2",
+          "kind": "tapParts",
+          "kicker": "EXPLORE",
+          "title": "Body vs wick: tap each part",
+          "candle": { "open": 102, "high": 114, "low": 94, "close": 109 }
+        }
+      ],
+      "drills": [
+        {
+          "id": "m3-l1-d1",
+          "type": "TAP_PART",
+          "prompt": "Tap the part of the candle that shows the lowest price of the session.",
+          "target": "lower",
+          "why": "The bottom of the lower wick marks the Low, the lowest price traded in the session.",
+          "answerLabel": "Lower wick",
+          "candle": { "open": 109, "high": 113, "low": 95, "close": 103 }
+        },
+        {
+          "id": "m3-l1-d2",
+          "type": "CHOICE",
+          "prompt": "A green candle has its Open at ₹420 and its Close at ₹431. Where is the Open drawn?",
+          "visual": "bull",
+          "options": [
+            "At the top of the body",
+            "At the bottom of the body",
+            "At the top of the upper wick"
+          ],
+          "correctIndex": 1,
+          "why": "On a green candle the close is above the open, so the Open is at the bottom of the body and the Close at the top.",
+          "answerLabel": "At the bottom of the body"
+        }
+      ]
+    },
+    {
+      "id": "m3-l2",
+      "moduleId": "M3",
+      "index": 2,
+      "title": "Momentum candles (Marubozu, Spinning Top, Doji)",
+      "outcome": "Tell strong conviction candles from indecision candles.",
+      "cards": [
+        {
+          "id": "m3-l2-c1",
+          "kind": "momentum",
+          "kicker": "COMPARE",
+          "title": "Conviction vs indecision"
+        }
+      ],
+      "drills": [
+        {
+          "id": "m3-l2-d1",
+          "type": "TAP_CANDLE",
+          "prompt": "Tap the candle that shows strong buying conviction.",
+          "options": ["doji", "marubozuBull", "spin"],
+          "correctIndex": 1,
+          "why": "The Bullish Marubozu has a long green body and almost no wicks: buyers controlled the session from open to close.",
+          "answerLabel": "Candle B (Bullish Marubozu)"
+        },
+        {
+          "id": "m3-l2-d2",
+          "type": "CHOICE",
+          "prompt": "What is this candle called?",
+          "visual": "doji",
+          "options": ["Marubozu", "Doji", "Hammer"],
+          "correctIndex": 1,
+          "why": "Open and close are almost equal, leaving barely any body. That is a Doji, a sign of indecision.",
+          "answerLabel": "Doji"
+        }
+      ]
+    },
+    {
+      "id": "m3-l3",
+      "moduleId": "M3",
+      "index": 3,
+      "title": "Reversal signals (Hammer, Shooting Star, Engulfing)",
+      "outcome": "Spot common reversal candles and state what must confirm them.",
+      "cards": [
+        {
+          "id": "m3-l3-c1",
+          "kind": "reversal",
+          "kicker": "MEET THE SIGNALS",
+          "title": "Three reversal signals and what confirms them"
+        }
+      ],
+      "drills": [
+        {
+          "id": "m3-l3-d1",
+          "type": "TAP_CHART",
+          "prompt": "Price has been falling. Tap the Hammer.",
+          "strip": "downtrend",
+          "correctIndex": 6,
+          "why": "The marked candle has a small body at the top and a long lower wick after a fall: sellers pushed down, buyers pulled price back. That is a Hammer.",
+          "answerLabel": "The Hammer, outlined in amber on the chart"
+        },
+        {
+          "id": "m3-l3-d2",
+          "type": "CHOICE",
+          "prompt": "You see a Hammer after a fall. What must confirm it before you trust a reversal?",
+          "visual": "hammer",
+          "options": [
+            "Nothing, the shape is enough",
+            "The next candle closing higher, ideally with volume and at support",
+            "A red candle right after it"
+          ],
+          "correctIndex": 1,
+          "why": "A reversal candle is only a hint. Confirmation comes from follow-through, such as the next candle closing higher, ideally with volume and at a support level.",
+          "answerLabel": "The next candle closing higher, ideally with volume and at support"
+        }
+      ]
+    },
+    {
+      "id": "m3-l4",
+      "moduleId": "M3",
+      "index": 4,
+      "title": "Context beats single candles",
+      "outcome": "Judge a candle by its location at support/resistance and trend, not in isolation.",
+      "cards": [
+        {
+          "id": "m3-l4-c1",
+          "kind": "context",
+          "kicker": "SAME SHAPE, DIFFERENT PLACE",
+          "title": "Location changes the meaning"
+        }
+      ],
+      "drills": [
+        {
+          "id": "m3-l4-d1",
+          "type": "CHOICE",
+          "prompt": "A Hammer appears in the middle of a range, far from any support. How much weight should you give it?",
+          "strip": "middle",
+          "options": [
+            "Treat it as a strong buy signal",
+            "Little weight: without location and confirmation it means little",
+            "It guarantees a reversal"
+          ],
+          "correctIndex": 1,
+          "why": "The shape is the same, but with no support nearby and no follow-through, a single candle carries little information.",
+          "answerLabel": "Little weight: without location and confirmation it means little"
+        },
+        {
+          "id": "m3-l4-d2",
+          "type": "CHOICE",
+          "prompt": "A tip says “Strong bullish engulfing on daily.” What should you check first?",
+          "strip": "support",
+          "options": [
+            "Only the candle shape",
+            "Where it formed (support, trend) and whether the next candles and volume confirm it",
+            "How many people shared the tip"
+          ],
+          "correctIndex": 1,
+          "why": "Context beats a single candle. Check the location, the trend, and whether follow-through and volume confirm the signal before trusting the tip.",
+          "answerLabel": "Where it formed (support, trend) and whether the next candles and volume confirm it"
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "id": "m3-m1",
+      "prompt": "On a red candle, where is the Close?",
+      "visual": "bear",
+      "options": ["Top of the body", "Bottom of the body", "Bottom of the lower wick"],
+      "correctIndex": 1,
+      "why": "A red candle closes below its open, so the Close is at the bottom of the body.",
+      "answerLabel": "Bottom of the body"
+    },
+    {
+      "id": "m3-m2",
+      "prompt": "Which candle shows indecision?",
+      "visual": "spin",
+      "options": ["Spinning Top", "Bullish Marubozu", "Bearish Marubozu"],
+      "correctIndex": 0,
+      "why": "A small body with wicks on both sides means neither buyers nor sellers won.",
+      "answerLabel": "Spinning Top"
+    },
+    {
+      "id": "m3-m3",
+      "prompt": "Name this candle.",
+      "visual": "marubozuBear",
+      "options": ["Doji", "Bearish Marubozu", "Shooting Star"],
+      "correctIndex": 1,
+      "why": "A long red body with almost no wicks is a Bearish Marubozu: sellers in control.",
+      "answerLabel": "Bearish Marubozu"
+    },
+    {
+      "id": "m3-m4",
+      "prompt": "After a rise, this candle appears. What is it?",
+      "visual": "star",
+      "options": ["Hammer", "Shooting Star", "Spinning Top"],
+      "correctIndex": 1,
+      "why": "A small body at the bottom with a long upper wick after a rise is a Shooting Star.",
+      "answerLabel": "Shooting Star"
+    },
+    {
+      "id": "m3-m5",
+      "prompt": "What confirms a bullish engulfing?",
+      "visual": "engulfBull",
+      "options": [
+        "Follow-through, volume and a sensible location",
+        "The colour of the candle alone",
+        "Nothing"
+      ],
+      "correctIndex": 0,
+      "why": "Like every reversal signal, engulfing needs follow-through, volume support and context.",
+      "answerLabel": "Follow-through, volume and a sensible location"
+    },
+    {
+      "id": "m3-m6",
+      "prompt": "The same Hammer forms at support. Does context support it?",
+      "strip": "support",
+      "options": [
+        "Yes, location at support gives it more meaning",
+        "No, location never matters",
+        "Only on 1-minute charts"
+      ],
+      "correctIndex": 0,
+      "why": "A reversal candle at support, after a fall, with later confirmation, carries more weight than one in the middle of nowhere.",
+      "answerLabel": "Yes, location at support gives it more meaning"
+    }
+  ]
+}

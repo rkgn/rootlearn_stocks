@@ -1,0 +1,10 @@
+{
+  "provider": "firebase",
+  "enabled": true,
+  "defaultOptOut": false,
+  "samplingRate": 1.0,
+  "sessionTimeoutSeconds": 1800,
+  "retentionBuckets": [1, 7, 30],
+  "sendInstallId": true,
+  "eventsEnabled": {}
+}

@@ -1,0 +1,2087 @@
+{
+  "meta": {
+    "name": "RootLearn – Stocks design tokens",
+    "version": "1.0.0",
+    "source": "Approved interactive prototype (/workspace/rootlearn-check/app.tsx)",
+    "lightThemeStatus": "derived - awaiting approval",
+    "generated": "2026-12-24"
+  },
+  "primitive": {
+    "amber": {
+      "50": "#FFF8E1",
+      "100": "#FFF3C4",
+      "200": "#FFE08A",
+      "300": "#FFD15C",
+      "400": "#FFC53D",
+      "500": "#F5B820",
+      "600": "#D99A0E",
+      "700": "#A87408",
+      "800": "#8A5E05",
+      "900": "#7A5204"
+    },
+    "navy": {
+      "950": "#070B14",
+      "900": "#0E1524",
+      "850": "#101726",
+      "800": "#151E30",
+      "750": "#1A2438",
+      "ink": "#1A1404",
+      "lightInk": "#0B1220"
+    },
+    "neutral": {
+      "warm0": "#FFFFFF",
+      "warm50": "#FFFDF7",
+      "warm100": "#F7F4EC",
+      "warm200": "#EFEBE0",
+      "text": "#F4F1E8",
+      "text2": "#A8B0C0",
+      "text3": "#6E7A90"
+    },
+    "market": {
+      "up": "#1FBF7A",
+      "down": "#E5484D",
+      "upOnLight": "#0B7A4B",
+      "downOnLight": "#C62828"
+    },
+    "status": {
+      "info": "#6EA8FF",
+      "warning": "#FF8A4C",
+      "infoOnLight": "#1F5FBF",
+      "warningOnLight": "#A8480C"
+    }
+  },
+  "color": {
+    "dark": {
+      "bg": "#070B14",
+      "surface": "#0E1524",
+      "surfaceElevated": "#151E30",
+      "surfaceSubtle": {
+        "hex": "#FFFFFF",
+        "opacity": 0.03
+      },
+      "surfaceMuted": {
+        "hex": "#FFFFFF",
+        "opacity": 0.05
+      },
+      "surfaceStrong": {
+        "hex": "#FFFFFF",
+        "opacity": 0.08
+      },
+      "glass": {
+        "hex": "#121A2A",
+        "opacity": 0.72
+      },
+      "sheet": {
+        "hex": "#101726",
+        "opacity": 0.96
+      },
+      "scrim": {
+        "hex": "#03060C",
+        "opacity": 0.55
+      },
+      "borderSubtle": {
+        "hex": "#FFFFFF",
+        "opacity": 0.08
+      },
+      "borderStrong": {
+        "hex": "#FFFFFF",
+        "opacity": 0.14
+      },
+      "borderFocus": "#FFC53D",
+      "textPrimary": "#F4F1E8",
+      "textSecondary": "#A8B0C0",
+      "textMuted": "#6E7A90",
+      "textOnBrand": "#1A1404",
+      "brand": "#F5B820",
+      "brandBright": "#FFC53D",
+      "brandSoft": "#FFD15C",
+      "brandDeep": "#D99A0E",
+      "brandEmphasis": "#FFD15C",
+      "brandOverlaySubtle": {
+        "hex": "#F5B820",
+        "opacity": 0.08
+      },
+      "brandOverlaySoft": {
+        "hex": "#F5B820",
+        "opacity": 0.12
+      },
+      "brandOverlayMedium": {
+        "hex": "#F5B820",
+        "opacity": 0.22
+      },
+      "brandBorder": {
+        "hex": "#F5B820",
+        "opacity": 0.35
+      },
+      "brandBorderStrong": {
+        "hex": "#F5B820",
+        "opacity": 0.45
+      },
+      "marketUp": "#1FBF7A",
+      "marketDown": "#E5484D",
+      "marketUpOverlay": {
+        "hex": "#1FBF7A",
+        "opacity": 0.1
+      },
+      "marketDownOverlay": {
+        "hex": "#E5484D",
+        "opacity": 0.1
+      },
+      "feedbackCorrect": "#FFC53D",
+      "feedbackCorrectText": "#FFD15C",
+      "feedbackCorrectOverlay": {
+        "hex": "#F5B820",
+        "opacity": 0.14
+      },
+      "feedbackCorrectBorder": {
+        "hex": "#F5B820",
+        "opacity": 0.45
+      },
+      "feedbackWrong": "#FF8A4C",
+      "feedbackWrongOverlay": {
+        "hex": "#FF8A4C",
+        "opacity": 0.1
+      },
+      "feedbackWrongBorder": {
+        "hex": "#FF8A4C",
+        "opacity": 0.45
+      },
+      "info": "#6EA8FF",
+      "warning": "#FF8A4C",
+      "disabledFg": {
+        "hex": "#F4F1E8",
+        "opacity": 0.38
+      },
+      "disabledBg": {
+        "hex": "#FFFFFF",
+        "opacity": 0.05
+      },
+      "disabledBorder": {
+        "hex": "#FFFFFF",
+        "opacity": 0.08
+      },
+      "overlayHighlight": {
+        "hex": "#FFFFFF",
+        "opacity": 0.08
+      },
+      "progressTrack": {
+        "hex": "#FFFFFF",
+        "opacity": 0.07
+      }
+    },
+    "light": {
+      "bg": "#F7F4EC",
+      "surface": "#FFFFFF",
+      "surfaceElevated": "#FFFDF7",
+      "surfaceSubtle": {
+        "hex": "#0B1220",
+        "opacity": 0.03
+      },
+      "surfaceMuted": {
+        "hex": "#0B1220",
+        "opacity": 0.05
+      },
+      "surfaceStrong": {
+        "hex": "#0B1220",
+        "opacity": 0.08
+      },
+      "glass": {
+        "hex": "#FFFFFF",
+        "opacity": 0.76
+      },
+      "sheet": {
+        "hex": "#FFFFFF",
+        "opacity": 0.97
+      },
+      "scrim": {
+        "hex": "#0B1220",
+        "opacity": 0.4
+      },
+      "borderSubtle": {
+        "hex": "#0B1220",
+        "opacity": 0.1
+      },
+      "borderStrong": {
+        "hex": "#0B1220",
+        "opacity": 0.18
+      },
+      "borderFocus": "#8A5E05",
+      "textPrimary": "#141A26",
+      "textSecondary": "#4E586B",
+      "textMuted": "#667085",
+      "textOnBrand": "#1A1404",
+      "brand": "#F5B820",
+      "brandBright": "#D99A0E",
+      "brandSoft": "#FFD15C",
+      "brandDeep": "#A87408",
+      "brandEmphasis": "#7A5204",
+      "brandOverlaySubtle": {
+        "hex": "#D99A0E",
+        "opacity": 0.1
+      },
+      "brandOverlaySoft": {
+        "hex": "#D99A0E",
+        "opacity": 0.16
+      },
+      "brandOverlayMedium": {
+        "hex": "#D99A0E",
+        "opacity": 0.26
+      },
+      "brandBorder": {
+        "hex": "#A87408",
+        "opacity": 0.45
+      },
+      "brandBorderStrong": {
+        "hex": "#8A5E05",
+        "opacity": 0.6
+      },
+      "marketUp": "#0B7A4B",
+      "marketDown": "#C62828",
+      "marketUpOverlay": {
+        "hex": "#0B7A4B",
+        "opacity": 0.1
+      },
+      "marketDownOverlay": {
+        "hex": "#C62828",
+        "opacity": 0.1
+      },
+      "feedbackCorrect": "#8A5E05",
+      "feedbackCorrectText": "#7A5204",
+      "feedbackCorrectOverlay": {
+        "hex": "#D99A0E",
+        "opacity": 0.16
+      },
+      "feedbackCorrectBorder": {
+        "hex": "#8A5E05",
+        "opacity": 0.6
+      },
+      "feedbackWrong": "#A8480C",
+      "feedbackWrongOverlay": {
+        "hex": "#A8480C",
+        "opacity": 0.1
+      },
+      "feedbackWrongBorder": {
+        "hex": "#A8480C",
+        "opacity": 0.5
+      },
+      "info": "#1F5FBF",
+      "warning": "#A8480C",
+      "disabledFg": {
+        "hex": "#141A26",
+        "opacity": 0.38
+      },
+      "disabledBg": {
+        "hex": "#0B1220",
+        "opacity": 0.05
+      },
+      "disabledBorder": {
+        "hex": "#0B1220",
+        "opacity": 0.1
+      },
+      "overlayHighlight": {
+        "hex": "#0B1220",
+        "opacity": 0.06
+      },
+      "progressTrack": {
+        "hex": "#0B1220",
+        "opacity": 0.08
+      }
+    }
+  },
+  "chart": {
+    "dark": {
+      "background": "#070B14",
+      "grid": {
+        "hex": "#FFFFFF",
+        "opacity": 0.06
+      },
+      "axisText": "#6E7A90",
+      "candleUp": "#1FBF7A",
+      "candleDown": "#E5484D",
+      "wickUp": "#1FBF7A",
+      "wickDown": "#E5484D",
+      "volumeUp": {
+        "hex": "#1FBF7A",
+        "opacity": 0.38
+      },
+      "volumeDown": {
+        "hex": "#E5484D",
+        "opacity": 0.38
+      },
+      "ma": "#6EA8FF",
+      "overlay": "#FFC53D",
+      "level": "#FFD15C",
+      "crosshair": {
+        "hex": "#F4F1E8",
+        "opacity": 0.45
+      },
+      "entryLine": "#FFC53D",
+      "stopLine": "#FF8A4C",
+      "targetLine": "#6EA8FF",
+      "oiCall": "#E5484D",
+      "oiPut": "#1FBF7A",
+      "selection": {
+        "hex": "#F5B820",
+        "opacity": 0.14
+      }
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "grid": {
+        "hex": "#0B1220",
+        "opacity": 0.08
+      },
+      "axisText": "#667085",
+      "candleUp": "#0B7A4B",
+      "candleDown": "#C62828",
+      "wickUp": "#0B7A4B",
+      "wickDown": "#C62828",
+      "volumeUp": {
+        "hex": "#0B7A4B",
+        "opacity": 0.38
+      },
+      "volumeDown": {
+        "hex": "#C62828",
+        "opacity": 0.38
+      },
+      "ma": "#1F5FBF",
+      "overlay": "#8A5E05",
+      "level": "#7A5204",
+      "crosshair": {
+        "hex": "#141A26",
+        "opacity": 0.45
+      },
+      "entryLine": "#8A5E05",
+      "stopLine": "#A8480C",
+      "targetLine": "#1F5FBF",
+      "oiCall": "#C62828",
+      "oiPut": "#0B7A4B",
+      "selection": {
+        "hex": "#D99A0E",
+        "opacity": 0.16
+      }
+    },
+    "dimensions": {
+      "candleBodyWidthRatio": 0.62,
+      "candleMinBodyHeight": 1.5,
+      "wickWidth": 1.5,
+      "gridStroke": 1,
+      "axisLabelSize": 10,
+      "priceAxisWidth": 48,
+      "timeAxisHeight": 20,
+      "volumePaneRatio": 0.22,
+      "oiBarMaxOpacity": 0.55,
+      "chartMinHeight": 220,
+      "chartAspect": 1.6,
+      "hitTargetMin": 48
+    }
+  },
+  "typography": {
+    "families": {
+      "display": "Outfit",
+      "ui": "Inter",
+      "mono": "JetBrains Mono",
+      "fallback": [
+        "Inter"
+      ],
+      "note": "Outfit and JetBrains Mono lack U+20B9 (rupee); Outfit also lacks U+25B2/U+25BC. Set fontFamilyFallback: ['Inter'] on every text style."
+    },
+    "weights": {
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "scale": {
+      "micro": {
+        "size": 10,
+        "note": "chart axis labels, ATM tag; decorative/redundant labels only"
+      },
+      "caption": {
+        "size": 11
+      },
+      "label": {
+        "size": 12
+      },
+      "bodySm": {
+        "size": 13
+      },
+      "body": {
+        "size": 14
+      },
+      "bodyLg": {
+        "size": 16
+      },
+      "titleSm": {
+        "size": 18
+      },
+      "title": {
+        "size": 20
+      },
+      "titleLg": {
+        "size": 24
+      },
+      "headline": {
+        "size": 26
+      },
+      "display": {
+        "size": 32
+      },
+      "displayLg": {
+        "size": 36
+      },
+      "hero": {
+        "size": 40
+      }
+    },
+    "roles": [
+      {
+        "role": "displayHero",
+        "family": "display",
+        "size": 40,
+        "weight": 800,
+        "lineHeight": 1.05,
+        "tracking": -0.8
+      },
+      {
+        "role": "displayLg",
+        "family": "display",
+        "size": 36,
+        "weight": 800,
+        "lineHeight": 1.05,
+        "tracking": -0.8,
+        "usage": "mastery score"
+      },
+      {
+        "role": "display",
+        "family": "display",
+        "size": 32,
+        "weight": 800,
+        "lineHeight": 1.08,
+        "tracking": -0.8,
+        "usage": "welcome headline (prototype 30)"
+      },
+      {
+        "role": "headline",
+        "family": "display",
+        "size": 26,
+        "weight": 800,
+        "lineHeight": 1.15,
+        "tracking": -0.5,
+        "usage": "completion / offline titles"
+      },
+      {
+        "role": "titleLg",
+        "family": "display",
+        "size": 24,
+        "weight": 700,
+        "lineHeight": 1.2,
+        "tracking": -0.4
+      },
+      {
+        "role": "title",
+        "family": "display",
+        "size": 20,
+        "weight": 700,
+        "lineHeight": 1.25,
+        "tracking": -0.3,
+        "usage": "screen titles, sheet questions (prototype 19/21)"
+      },
+      {
+        "role": "titleSm",
+        "family": "display",
+        "size": 18,
+        "weight": 700,
+        "lineHeight": 1.25,
+        "tracking": -0.3
+      },
+      {
+        "role": "appBarTitle",
+        "family": "display",
+        "size": 16,
+        "weight": 700,
+        "lineHeight": 1.25,
+        "tracking": 0
+      },
+      {
+        "role": "buttonPrimary",
+        "family": "display",
+        "size": 16,
+        "weight": 700,
+        "lineHeight": 1.2,
+        "tracking": 0,
+        "usage": "prototype 15"
+      },
+      {
+        "role": "buttonSecondary",
+        "family": "display",
+        "size": 14,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "tracking": 0,
+        "usage": "prototype 14.5"
+      },
+      {
+        "role": "feedbackTitle",
+        "family": "display",
+        "size": 16,
+        "weight": 700,
+        "lineHeight": 1.25,
+        "tracking": 0,
+        "usage": "prototype 15.5"
+      },
+      {
+        "role": "bodyLg",
+        "family": "ui",
+        "size": 16,
+        "weight": 400,
+        "lineHeight": 1.5,
+        "tracking": 0
+      },
+      {
+        "role": "body",
+        "family": "ui",
+        "size": 14,
+        "weight": 400,
+        "lineHeight": 1.5,
+        "tracking": 0,
+        "usage": "option text, lesson copy (prototype 13.5)"
+      },
+      {
+        "role": "bodySm",
+        "family": "ui",
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.5,
+        "tracking": 0,
+        "usage": "feedback explanation (prototype 12.5)"
+      },
+      {
+        "role": "label",
+        "family": "ui",
+        "size": 12,
+        "weight": 600,
+        "lineHeight": 1.3,
+        "tracking": 0
+      },
+      {
+        "role": "caption",
+        "family": "ui",
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "tracking": 0.3
+      },
+      {
+        "role": "overline",
+        "family": "ui",
+        "size": 11,
+        "weight": 700,
+        "lineHeight": 1.2,
+        "tracking": 1.2,
+        "transform": "uppercase"
+      },
+      {
+        "role": "badge",
+        "family": "display",
+        "size": 13,
+        "weight": 800,
+        "lineHeight": 1.0,
+        "tracking": 2.0,
+        "transform": "uppercase",
+        "usage": "COMPLETED"
+      },
+      {
+        "role": "navLabel",
+        "family": "ui",
+        "size": 10,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "tracking": 0
+      },
+      {
+        "role": "micro",
+        "family": "mono",
+        "size": 10,
+        "weight": 500,
+        "lineHeight": 1.2,
+        "tracking": 0,
+        "usage": "chart axes (prototype 7.5-9.5 raised to 10 for legibility)"
+      },
+      {
+        "role": "numberSm",
+        "family": "mono",
+        "size": 12,
+        "weight": 500,
+        "lineHeight": 1.3,
+        "tracking": 0,
+        "tabular": true
+      },
+      {
+        "role": "number",
+        "family": "mono",
+        "size": 14,
+        "weight": 600,
+        "lineHeight": 1.3,
+        "tracking": 0,
+        "tabular": true,
+        "usage": "prices, quantities"
+      },
+      {
+        "role": "numberLg",
+        "family": "mono",
+        "size": 20,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "tracking": 0,
+        "tabular": true
+      },
+      {
+        "role": "numberXl",
+        "family": "mono",
+        "size": 28,
+        "weight": 700,
+        "lineHeight": 1.1,
+        "tracking": -0.5,
+        "tabular": true
+      }
+    ],
+    "numericFeatures": [
+      "tnum"
+    ]
+  },
+  "spacing": {
+    "xxs": 2,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "xxl": 24,
+    "xxxl": 32,
+    "huge": 40,
+    "giant": 48,
+    "screenPaddingCompact": 20,
+    "screenPaddingMedium": 24,
+    "screenPaddingExpanded": 32,
+    "cardPadding": 14,
+    "cardPaddingLg": 16,
+    "sectionGap": 24,
+    "listGap": 8,
+    "inlineGap": 8,
+    "note": "4pt grid; 2 allowed for hairline offsets. Prototype odd values (5,7,9,10,13) snap to the nearest token."
+  },
+  "layout": {
+    "breakpoints": {
+      "compact": {
+        "min": 0,
+        "max": 599
+      },
+      "medium": {
+        "min": 600,
+        "max": 839
+      },
+      "expanded": {
+        "min": 840,
+        "max": 1199
+      },
+      "large": {
+        "min": 1200
+      }
+    },
+    "maxContentWidth": {
+      "reading": 680,
+      "content": 960,
+      "wide": 1200
+    },
+    "columns": {
+      "compact": 4,
+      "medium": 8,
+      "expanded": 12
+    },
+    "foldables": "Use MediaQuery.displayFeatures to avoid placing interactive content or charts across a hinge/fold; switch to two-pane (lesson + drill, chart + ticket) when a vertical separating hinge exists.",
+    "orientation": "Portrait primary on phones; landscape allowed for Market Replay and charts on phones and for all screens on tablets.",
+    "safeArea": "Wrap screens in SafeArea; bottom sheets and the tab bar add MediaQuery.viewPadding.bottom; lift sheets by viewInsets.bottom when the keyboard is open.",
+    "textScale": "Support up to 200% (TextScaler clamped to 2.0 max only where a chart axis would break; text never below 1.0). Layouts must wrap, not truncate, at 200%.",
+    "minTouchTarget": 48
+  },
+  "radii": {
+    "xs": 4,
+    "sm": 8,
+    "md": 10,
+    "lg": 12,
+    "xl": 14,
+    "xxl": 16,
+    "xxxl": 18,
+    "card": 20,
+    "sheet": 24,
+    "sheetLg": 26,
+    "pill": 999,
+    "circle": "50%"
+  },
+  "borders": {
+    "hairline": 1,
+    "emphasis": 1.5,
+    "strong": 2
+  },
+  "iconSizes": {
+    "xs": 12,
+    "sm": 16,
+    "md": 20,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 40,
+    "stroke": 1.8,
+    "strokeCheck": 2.4
+  },
+  "shadows": {
+    "dark": {
+      "card": [
+        {
+          "color": "#000000",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 10,
+          "blur": 30,
+          "spread": 0
+        }
+      ],
+      "floating": [
+        {
+          "color": "#000000",
+          "opacity": 0.5,
+          "x": 0,
+          "y": 12,
+          "blur": 30,
+          "spread": 0
+        },
+        {
+          "color": "#FFFFFF",
+          "opacity": 0.08,
+          "x": 0,
+          "y": 1,
+          "blur": 0,
+          "spread": 0,
+          "inset": true
+        }
+      ],
+      "sheet": [
+        {
+          "color": "#000000",
+          "opacity": 0.5,
+          "x": 0,
+          "y": -16,
+          "blur": 40,
+          "spread": 0
+        }
+      ],
+      "brandGlow": [
+        {
+          "color": "#F5B820",
+          "opacity": 0.3,
+          "x": 0,
+          "y": 8,
+          "blur": 26,
+          "spread": 0
+        }
+      ],
+      "brandGlowStrong": [
+        {
+          "color": "#F5B820",
+          "opacity": 0.4,
+          "x": 0,
+          "y": 6,
+          "blur": 18,
+          "spread": 0
+        }
+      ],
+      "correctGlow": [
+        {
+          "color": "#F5B820",
+          "opacity": 0.22,
+          "x": 0,
+          "y": 0,
+          "blur": 16,
+          "spread": 0
+        }
+      ],
+      "badgeGlow": [
+        {
+          "color": "#F5B820",
+          "opacity": 0.35,
+          "x": 0,
+          "y": 0,
+          "blur": 40,
+          "spread": 0
+        }
+      ]
+    },
+    "light": {
+      "card": [
+        {
+          "color": "#0B1220",
+          "opacity": 0.08,
+          "x": 0,
+          "y": 8,
+          "blur": 24,
+          "spread": 0
+        }
+      ],
+      "floating": [
+        {
+          "color": "#0B1220",
+          "opacity": 0.12,
+          "x": 0,
+          "y": 10,
+          "blur": 28,
+          "spread": 0
+        }
+      ],
+      "sheet": [
+        {
+          "color": "#0B1220",
+          "opacity": 0.14,
+          "x": 0,
+          "y": -12,
+          "blur": 32,
+          "spread": 0
+        }
+      ],
+      "brandGlow": [
+        {
+          "color": "#D99A0E",
+          "opacity": 0.28,
+          "x": 0,
+          "y": 6,
+          "blur": 20,
+          "spread": 0
+        }
+      ],
+      "brandGlowStrong": [
+        {
+          "color": "#D99A0E",
+          "opacity": 0.34,
+          "x": 0,
+          "y": 6,
+          "blur": 18,
+          "spread": 0
+        }
+      ],
+      "correctGlow": [
+        {
+          "color": "#D99A0E",
+          "opacity": 0.24,
+          "x": 0,
+          "y": 0,
+          "blur": 14,
+          "spread": 0
+        }
+      ],
+      "badgeGlow": [
+        {
+          "color": "#D99A0E",
+          "opacity": 0.3,
+          "x": 0,
+          "y": 0,
+          "blur": 36,
+          "spread": 0
+        }
+      ]
+    }
+  },
+  "gradients": {
+    "primaryButton": {
+      "type": "linear",
+      "angleDeg": 135,
+      "stops": [
+        [
+          "#FFD15C",
+          0
+        ],
+        [
+          "#F5B820",
+          1
+        ]
+      ]
+    },
+    "progressFill": {
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        [
+          "#D99A0E",
+          0
+        ],
+        [
+          "#FFD15C",
+          1
+        ]
+      ]
+    },
+    "glassCard": {
+      "type": "linear",
+      "angleDeg": 160,
+      "stops": [
+        [
+          "rgba(255,255,255,0.06)",
+          0
+        ],
+        [
+          "rgba(255,255,255,0.02)",
+          1
+        ]
+      ]
+    },
+    "brandTintCard": {
+      "type": "linear",
+      "angleDeg": 120,
+      "stops": [
+        [
+          "rgba(245,184,32,0.18)",
+          0
+        ],
+        [
+          "rgba(245,184,32,0.04)",
+          0.6
+        ],
+        [
+          "rgba(255,255,255,0.02)",
+          1
+        ]
+      ]
+    },
+    "ambientGlow": {
+      "type": "radial",
+      "stops": [
+        [
+          "rgba(245,184,32,0.18)",
+          0
+        ],
+        [
+          "rgba(245,184,32,0)",
+          0.65
+        ]
+      ]
+    },
+    "badgeDisc": {
+      "type": "radial",
+      "center": [
+        0.35,
+        0.3
+      ],
+      "stops": [
+        [
+          "#2A3348",
+          0
+        ],
+        [
+          "#0E1524",
+          1
+        ]
+      ]
+    },
+    "logoMark": {
+      "type": "linear",
+      "angleDeg": 45,
+      "stops": [
+        [
+          "#D99A0E",
+          0
+        ],
+        [
+          "#F5B820",
+          0.55
+        ],
+        [
+          "#FFD15C",
+          1
+        ]
+      ]
+    },
+    "marketUpBar": {
+      "type": "linear",
+      "angleDeg": 90,
+      "stops": [
+        [
+          "rgba(31,191,122,0.55)",
+          0
+        ],
+        [
+          "rgba(31,191,122,0.12)",
+          1
+        ]
+      ]
+    },
+    "marketDownBar": {
+      "type": "linear",
+      "angleDeg": 270,
+      "stops": [
+        [
+          "rgba(229,72,77,0.55)",
+          0
+        ],
+        [
+          "rgba(229,72,77,0.12)",
+          1
+        ]
+      ]
+    }
+  },
+  "glass": {
+    "nav": {
+      "blurSigma": 16,
+      "fill": "glass",
+      "border": "borderSubtle"
+    },
+    "card": {
+      "blurSigma": 12,
+      "fill": "glass",
+      "border": "borderSubtle"
+    },
+    "panel": {
+      "blurSigma": 16,
+      "fill": "sheet",
+      "border": "borderStrong"
+    },
+    "scrim": {
+      "blurSigma": 4,
+      "fill": "scrim"
+    },
+    "performance": "BackdropFilter forces a saveLayer and blurs everything behind it each frame; costly on low-end Android GPUs. Rules: at most 2 blurred layers on screen, never blur inside a scrolling list item, wrap in RepaintBoundary. Low-end fallback (or when MediaQuery.disableAnimations / a device-tier flag says low): skip the blur and use the opaque token 'sheet'/'surfaceElevated' at full opacity."
+  },
+  "motion": {
+    "durations": {
+      "instant": 100,
+      "fast": 150,
+      "quick": 180,
+      "standard": 250,
+      "medium": 400,
+      "slow": 500,
+      "slower": 600,
+      "chart": 700,
+      "draw": 1400
+    },
+    "loops": {
+      "glow": 2600,
+      "pulse": 1600,
+      "ring": 1600,
+      "wave": 2800,
+      "float": 3200,
+      "flicker": 1800
+    },
+    "curves": {
+      "spring": {
+        "css": "cubic-bezier(.2,1.3,.4,1)",
+        "flutter": "Cubic(0.2, 1.3, 0.4, 1.0)",
+        "usage": "rlPop, rlSheet, progress, tab change"
+      },
+      "tapSpring": {
+        "css": "cubic-bezier(.2,1.4,.4,1)",
+        "flutter": "Cubic(0.2, 1.4, 0.4, 1.0)",
+        "usage": "press scale"
+      },
+      "easeOut": {
+        "css": "ease-out",
+        "flutter": "Curves.easeOutCubic",
+        "usage": "rlRing, rlDraw, rlWave"
+      },
+      "easeInOut": {
+        "css": "ease-in-out",
+        "flutter": "Curves.easeInOut",
+        "usage": "rlGlow, rlFloat, rlFlicker"
+      },
+      "standard": {
+        "flutter": "Curves.easeOut",
+        "usage": "colour/opacity transitions"
+      },
+      "physicsSpring": {
+        "flutter": "SpringDescription(mass: 1, stiffness: 380, damping: 24)",
+        "usage": "draggable SL/target handles and drag-to-build candle release"
+      }
+    },
+    "animations": {
+      "pop (rlPop)": "fade in + translateY 16 -> 0 + scale .97 -> 1, 350-550 ms, spring",
+      "popReverse (rlPopRev)": "fade in + translateY -12 -> 0 + scale .98 -> 1, 500 ms, spring (offline gate)",
+      "sheet (rlSheet)": "translateY 105% -> -2% at 70% -> 0, 500-550 ms, spring",
+      "shake (rlShake)": "translateX 0,-4,4,-3,2,0 over 400 ms (wrong answer)",
+      "tap": "scale 1 -> .96 while pressed, 180 ms tapSpring",
+      "ring (rlRing)": "scale .6 -> 1.6, opacity .9 -> 0; 900 ms once on correct, 1600 ms loop on completion badge",
+      "glow (rlGlow)": "primary CTA halo pulse, 2600 ms ease-in-out loop",
+      "wave (rlWave)": "offline gate rings, 2800 ms ease-out loop, 900 ms stagger",
+      "float (rlFloat)": "logo bob -6 px, 3200 ms loop",
+      "progress": "width tween 600 ms spring; number tickers use easeOut cubic",
+      "chartMorph": "timeframe morph ~700 ms"
+    },
+    "reducedMotion": "When MediaQuery.disableAnimationsOf(context) is true (OS 'reduce motion'): skip translate/scale/loop animations and show end state with a <=100 ms fade; keep colour changes; stop glow, wave, float and ring loops."
+  },
+  "haptics": {
+    "selection": {
+      "flutter": "HapticFeedback.selectionClick()",
+      "when": "tab change, option highlight, stepper +/-, timeframe switch, drag handle snaps"
+    },
+    "light": {
+      "flutter": "HapticFeedback.lightImpact()",
+      "when": "primary/secondary button tap, correct answer"
+    },
+    "medium": {
+      "flutter": "HapticFeedback.mediumImpact()",
+      "when": "wrong answer (with shake), module Completed, order placed in Market Replay"
+    },
+    "heavy": {
+      "flutter": "HapticFeedback.heavyImpact()",
+      "when": "stop-loss hit in Market Replay"
+    },
+    "rules": "Respect a user haptics toggle (default on). iOS maps these to UIKit feedback generators; Android uses the platform vibrator. Never haptic on passive scrolling."
+  },
+  "components": {
+    "buttonPrimary": {
+      "height": 52,
+      "minHeight": 48,
+      "radius": "xxl",
+      "paddingH": 18,
+      "gradient": "primaryButton",
+      "label": "buttonPrimary",
+      "fg": "textOnBrand",
+      "shadow": "brandGlow",
+      "pressedScale": 0.96,
+      "disabledOpacity": 0.45,
+      "loading": "label replaced by 20 dp spinner in textOnBrand, taps ignored",
+      "glowLoop": "optional rlGlow"
+    },
+    "buttonSecondary": {
+      "height": 50,
+      "radius": "xxl",
+      "fill": "surfaceMuted",
+      "border": "borderStrong",
+      "borderWidth": 1,
+      "label": "buttonSecondary",
+      "fg": "textPrimary"
+    },
+    "buttonText": {
+      "height": 48,
+      "label": "label",
+      "fg": "brandSoft (dark) / brandEmphasis (light)",
+      "usage": "Skip, optional placement link"
+    },
+    "iconButton": {
+      "visual": 34,
+      "touchTarget": 48,
+      "radius": "lg",
+      "fill": "surfaceMuted",
+      "border": "borderSubtle",
+      "icon": 18
+    },
+    "stepper": {
+      "button": 32,
+      "touchTarget": 48,
+      "radius": "md",
+      "fill": "surfaceMuted",
+      "border": "borderStrong",
+      "value": "number"
+    },
+    "input": {
+      "height": 52,
+      "radius": "xl",
+      "fill": "surfaceSubtle",
+      "border": "borderStrong",
+      "focusBorder": "borderFocus",
+      "errorBorder": "feedbackWrong",
+      "text": "body",
+      "placeholder": "textMuted",
+      "note": "The prototype has no free-text fields; style derived from its option/stepper surfaces."
+    },
+    "card": {
+      "radius": "xxxl",
+      "padding": 14,
+      "fill": "surfaceSubtle",
+      "border": "borderSubtle",
+      "elevatedFill": "glass + blur 12"
+    },
+    "moduleCard": {
+      "radius": "xxxl",
+      "progress": "ring or bar",
+      "completedBadge": "overline in brandSoft"
+    },
+    "chip": {
+      "height": 28,
+      "radius": "pill",
+      "paddingH": 10,
+      "text": "caption 600",
+      "default": "surfaceMuted + borderSubtle",
+      "selected": "brandOverlaySoft + brandBorder"
+    },
+    "optionTile": {
+      "radius": "xl",
+      "padding": "12x14",
+      "borderWidth": 1.5,
+      "default": "surfaceSubtle + borderStrong",
+      "correct": "feedbackCorrectOverlay + feedbackCorrect border  + correctGlow",
+      "wrong": "feedbackWrongOverlay + feedbackWrong border + shake",
+      "dimOthers": 0.55,
+      "text": "body"
+    },
+    "dialog": {
+      "radius": "sheet",
+      "fill": "sheet",
+      "border": "borderStrong",
+      "scrim": "scrim",
+      "maxWidth": 400,
+      "padding": 20,
+      "note": "Derived: prototype uses bottom sheets, not centre dialogs."
+    },
+    "bottomSheet": {
+      "radiusTop": 26,
+      "fill": "sheet",
+      "borderTop": "borderStrong",
+      "padding": "18x20x20",
+      "scrim": "scrim + blur 4",
+      "enter": "sheet 550 ms spring",
+      "handle": "36x4 pill, borderStrong",
+      "replayTicketRadiusTop": 24
+    },
+    "appBar": {
+      "padding": "4x16x8",
+      "backButton": "iconButton 34 visual / 48 target",
+      "title": "appBarTitle",
+      "subtitle": "caption textSecondary",
+      "progress": "4 dp, radius xs, track progressTrack, fill progressFill, 600 ms spring"
+    },
+    "bottomNav": {
+      "marginH": 14,
+      "padding": 6,
+      "radius": 22,
+      "fill": "glass + blur 16",
+      "border": "borderSubtle",
+      "shadow": "card",
+      "itemRadius": "xxl",
+      "itemPadding": "7/6",
+      "icon": 19,
+      "label": "navLabel",
+      "active": "brandOverlaySoft + brandBright icon/label",
+      "inactive": "textMuted",
+      "transition": "250 ms spring"
+    },
+    "progressBar": {
+      "height": 4,
+      "radius": 4
+    },
+    "progressRing": {
+      "stroke": 3,
+      "track": "progressTrack",
+      "fill": "brand"
+    },
+    "toast": {
+      "radius": "xl",
+      "fill": "sheet",
+      "border": "borderStrong",
+      "text": "bodySm",
+      "duration": 3000,
+      "enter": "pop",
+      "note": "Derived; not shown in prototype."
+    },
+    "drillFeedback": {
+      "radius": "xxxl",
+      "padding": "12x14",
+      "fill": "sheet",
+      "correctBorder": "feedbackCorrectBorder",
+      "wrongBorder": "feedbackWrongBorder",
+      "icon": 22,
+      "enter": "sheet 500 ms",
+      "title": "feedbackTitle"
+    },
+    "completionBadge": {
+      "disc": 124,
+      "ring": 150,
+      "border": 2,
+      "borderColor": "brandBright",
+      "fill": "badgeDisc",
+      "shadow": "badgeGlow",
+      "label": "badge",
+      "ringLoop": "1600 ms"
+    },
+    "completedPill": {
+      "radius": "pill",
+      "padding": "4x8",
+      "fill": "brandOverlaySubtle",
+      "border": "brandBorder",
+      "text": "navLabel 700 brandSoft"
+    }
+  },
+  "states": {
+    "loading": "Skeleton blocks in surfaceMuted with a 1200 ms shimmer between surfaceMuted and surfaceStrong; reduced motion shows static blocks. Spinners only inside buttons.",
+    "empty": "Centred mark or icon at 48 dp in textMuted, title titleSm, body bodySm textSecondary, one primary or secondary action.",
+    "error": "Inline panel: warning icon, title, plain-language cause, Retry secondary button. Never lose saved progress.",
+    "offlineGate": "Full-screen as prototype: logo mark with wave rings, 'Connect to the internet to continue', Retry primary with glow; checking state dims button to 0.7 and changes label to 'Checking connection…'.",
+    "disabled": "disabledFg on disabledBg, no glow, no haptics, Semantics(enabled: false).",
+    "success": "Amber check, correct feedback styling, light haptic."
+  },
+  "accessibility": {
+    "minContrastText": 4.5,
+    "minContrastLargeText": 3.0,
+    "minContrastNonText": 3.0,
+    "minTouchTarget": 48,
+    "maxTextScale": 2.0,
+    "rules": [
+      "Never use colour alone for up/down: always pair with +/- sign, ▲/▼ glyph or label.",
+      "Correct is amber and wrong is orange, each with ✓/✕ icon and text.",
+      "Every interactive element has a Semantics label; charts expose a text summary.",
+      "Focus order follows reading order; keyboard/switch focus ring uses borderFocus 2 dp."
+    ]
+  },
+  "contrast": [
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "fg": "#F4F1E8",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 17.43,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "fg": "#A8B0C0",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 9.03,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textMuted",
+      "fg": "#6E7A90",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 4.55,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 11.02,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brandEmphasis",
+      "fg": "#FFD15C",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 13.61,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketUp",
+      "fg": "#1FBF7A",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 8.24,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketDown",
+      "fg": "#E5484D",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 5.03,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "fg": "#6EA8FF",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 8.16,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "fg": "#FF8A4C",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 8.43,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "feedbackWrong",
+      "fg": "#FF8A4C",
+      "background": "bg",
+      "bg": "#070B14",
+      "ratio": 8.43,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "fg": "#F4F1E8",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 16.15,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "fg": "#A8B0C0",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 8.37,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textMuted",
+      "fg": "#6E7A90",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 4.21,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 10.21,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brandEmphasis",
+      "fg": "#FFD15C",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 12.62,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketUp",
+      "fg": "#1FBF7A",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 7.64,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketDown",
+      "fg": "#E5484D",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 4.66,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "fg": "#6EA8FF",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 7.56,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "fg": "#FF8A4C",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 7.81,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "feedbackWrong",
+      "fg": "#FF8A4C",
+      "background": "surface",
+      "bg": "#0E1524",
+      "ratio": 7.81,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textPrimary",
+      "fg": "#F4F1E8",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 14.75,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textSecondary",
+      "fg": "#A8B0C0",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 7.65,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textMuted",
+      "fg": "#6E7A90",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 3.85,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 9.33,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "brandEmphasis",
+      "fg": "#FFD15C",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 11.53,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketUp",
+      "fg": "#1FBF7A",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 6.98,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "marketDown",
+      "fg": "#E5484D",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 4.26,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "info",
+      "fg": "#6EA8FF",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 6.91,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "warning",
+      "fg": "#FF8A4C",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 7.13,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "feedbackWrong",
+      "fg": "#FF8A4C",
+      "background": "surfaceElevated",
+      "bg": "#151E30",
+      "ratio": 7.13,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "fg": "#141A26",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 15.85,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "fg": "#4E586B",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 6.52,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textMuted",
+      "fg": "#667085",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 4.53,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 1.62,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": false
+    },
+    {
+      "theme": "light",
+      "foreground": "brandEmphasis",
+      "fg": "#7A5204",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 6.29,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketUp",
+      "fg": "#0B7A4B",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 4.9,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketDown",
+      "fg": "#C62828",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 5.12,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "fg": "#1F5FBF",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 5.54,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "fg": "#A8480C",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 5.31,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "feedbackWrong",
+      "fg": "#A8480C",
+      "background": "bg",
+      "bg": "#F7F4EC",
+      "ratio": 5.31,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "fg": "#141A26",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 17.42,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "fg": "#4E586B",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 7.16,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textMuted",
+      "fg": "#667085",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 4.97,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 1.79,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": false
+    },
+    {
+      "theme": "light",
+      "foreground": "brandEmphasis",
+      "fg": "#7A5204",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 6.92,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketUp",
+      "fg": "#0B7A4B",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 5.39,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketDown",
+      "fg": "#C62828",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 5.62,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "fg": "#1F5FBF",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 6.09,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "fg": "#A8480C",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 5.84,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "feedbackWrong",
+      "fg": "#A8480C",
+      "background": "surface",
+      "bg": "#FFFFFF",
+      "ratio": 5.84,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textPrimary",
+      "fg": "#141A26",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 17.13,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textSecondary",
+      "fg": "#4E586B",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 7.04,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textMuted",
+      "fg": "#667085",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 4.89,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "brand",
+      "fg": "#F5B820",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 1.76,
+      "kind": "text",
+      "AA_normal": false,
+      "AA_large_or_ui": false
+    },
+    {
+      "theme": "light",
+      "foreground": "brandEmphasis",
+      "fg": "#7A5204",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 6.8,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketUp",
+      "fg": "#0B7A4B",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 5.29,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "marketDown",
+      "fg": "#C62828",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 5.53,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "info",
+      "fg": "#1F5FBF",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 5.99,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "warning",
+      "fg": "#A8480C",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 5.74,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "feedbackWrong",
+      "fg": "#A8480C",
+      "background": "surfaceElevated",
+      "bg": "#FFFDF7",
+      "ratio": 5.74,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textOnBrand",
+      "fg": "#1A1404",
+      "background": "brandSoft (button top)",
+      "bg": "#FFD15C",
+      "ratio": 12.68,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "textOnBrand",
+      "fg": "#1A1404",
+      "background": "brand (button bottom)",
+      "bg": "#F5B820",
+      "ratio": 10.26,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textOnBrand",
+      "fg": "#1A1404",
+      "background": "brandSoft (button top)",
+      "bg": "#FFD15C",
+      "ratio": 12.68,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    },
+    {
+      "theme": "light",
+      "foreground": "textOnBrand",
+      "fg": "#1A1404",
+      "background": "brand (button bottom)",
+      "bg": "#F5B820",
+      "ratio": 10.26,
+      "kind": "text",
+      "AA_normal": true,
+      "AA_large_or_ui": true
+    }
+  ],
+  "prototypeMapping": {
+    "fontSize": {
+      "7.5/8.5/9/9.5": "10 (micro)",
+      "10/10.5": "11",
+      "11/11.5": "12",
+      "12/12.5": "13",
+      "13/13.5": "14",
+      "14/14.5/15/15.5": "16",
+      "16": "16",
+      "17/18/19": "18",
+      "20/21": "20",
+      "22/23/24/25": "24",
+      "26": "26",
+      "30": "32",
+      "34/36": "36"
+    },
+    "amberOverlay": {
+      ".04-.08": "brandOverlaySubtle .08",
+      ".10-.14": "brandOverlaySoft .12",
+      ".16-.25": "brandOverlayMedium .22",
+      ".28-.40 borders": "brandBorder .35",
+      ".42-.50 borders": "brandBorderStrong .45"
+    },
+    "whiteFill": {
+      ".02/.025/.03": "surfaceSubtle .03",
+      ".04/.05": "surfaceMuted .05",
+      ".06/.07/.08": "surfaceStrong/progressTrack"
+    },
+    "sheetFill": {
+      "rgba(16,23,38,.90-.97)": "sheet rgba(16,23,38,.96)",
+      "rgba(14,21,36,.98) replay ticket": "sheet"
+    },
+    "oneOffHex": {
+      "#1B2436/#05070C/#0B0F1A/#2A3344": "phone-frame mock-up chrome only, not app tokens",
+      "#2A3348/#2A3348 gradient": "badgeDisc gradient",
+      "#2A3550/#1A2236": "not used in app screens (mock-up only)",
+      "#1B2436 border": "borderStrong"
+    },
+    "radius": {
+      "9/10": "10 (md)",
+      "12": "12",
+      "14": "14",
+      "16": "16",
+      "18": "18",
+      "20": "20",
+      "22": "22 (nav)",
+      "24/26": "sheet top"
+    },
+    "status": "minor normalization - awaiting approval"
+  }
+}

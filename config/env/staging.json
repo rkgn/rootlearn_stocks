@@ -1,0 +1,6 @@
+{
+  "ENV_NAME": "staging",
+  "LOG_LEVEL": "info",
+  "DEBUG_GALLERY": false,
+  "FIREBASE_ENABLED": true
+}

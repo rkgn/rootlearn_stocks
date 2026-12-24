@@ -1,0 +1,30 @@
+{
+  "schedules": [
+    {
+      "id": "equity_delivery_discount_broker_v1",
+      "brokerageFlat": 0,
+      "brokeragePct": 0,
+      "brokerageCap": 0,
+      "sttBuy": 0.001,
+      "sttSell": 0.001,
+      "exchangeTxn": 2.97e-05,
+      "sebi": 1e-06,
+      "stampBuy": 0.00015,
+      "gst": 0.18,
+      "dpSell": 15.93
+    },
+    {
+      "id": "equity_intraday_discount_broker_v1",
+      "brokerageFlat": 0,
+      "brokeragePct": 0.0003,
+      "brokerageCap": 20,
+      "sttBuy": 0,
+      "sttSell": 0.00025,
+      "exchangeTxn": 2.97e-05,
+      "sebi": 1e-06,
+      "stampBuy": 3e-05,
+      "gst": 0.18,
+      "dpSell": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+name: options_engine
+description: Pure-Dart options engine stub. Implemented from milestone M11.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.4
+
+resolution: workspace
+
+dev_dependencies:
+  test: ^1.32.0
+  very_good_analysis: ^11.1.0

@@ -1,0 +1,8 @@
+{
+  "provider": "firebase",
+  "enabled": true,
+  "captureNonFatals": true,
+  "sampleRate": 1.0,
+  "attachBreadcrumbs": true,
+  "maxBreadcrumbs": 32
+}

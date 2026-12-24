@@ -1,0 +1,533 @@
+{
+  "modules": [
+    {
+      "id": "M1",
+      "title": "Stock Market Basics for Absolute Beginners",
+      "lessonCount": 12,
+      "lessonIds": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3",
+        "m1-l4",
+        "m1-l5",
+        "m1-l6",
+        "m1-l7",
+        "m1-l8",
+        "m1-l9",
+        "m1-l10",
+        "m1-l11",
+        "m1-l12"
+      ],
+      "lessons": [
+        {
+          "id": "m1-l1",
+          "title": "What a share is & why companies list"
+        },
+        {
+          "id": "m1-l2",
+          "title": "The stock exchange (NSE & BSE) and SEBI's role"
+        },
+        {
+          "id": "m1-l3",
+          "title": "Broker, demat account & trading account"
+        },
+        {
+          "id": "m1-l4",
+          "title": "How to open an account (KYC)"
+        },
+        {
+          "id": "m1-l5",
+          "title": "Sensex & Nifty: what an index tells you"
+        },
+        {
+          "id": "m1-l6",
+          "title": "How buying and selling works & T+1 settlement"
+        },
+        {
+          "id": "m1-l7",
+          "title": "Charges: brokerage, STT, exchange, GST, stamp duty & DP charges"
+        },
+        {
+          "id": "m1-l8",
+          "title": "Delivery vs intraday"
+        },
+        {
+          "id": "m1-l9",
+          "title": "IPOs: applying, allotment & listing"
+        },
+        {
+          "id": "m1-l10",
+          "title": "Dividends, splits & bonus shares"
+        },
+        {
+          "id": "m1-l11",
+          "title": "Investing vs trading vs gambling"
+        },
+        {
+          "id": "m1-l12",
+          "title": "Mutual funds & SIPs as the alternative"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Market Mechanics & Order Execution",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3",
+        "m2-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m2-l1",
+          "title": "Order book & bid-ask spread"
+        },
+        {
+          "id": "m2-l2",
+          "title": "Market vs limit orders"
+        },
+        {
+          "id": "m2-l3",
+          "title": "Stop-loss & SL-M orders"
+        },
+        {
+          "id": "m2-l4",
+          "title": "Delivery vs intraday in practice & contract notes"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Reading Price & Candlesticks",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3",
+        "m3-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m3-l1",
+          "title": "OHLC anatomy (body vs wick)"
+        },
+        {
+          "id": "m3-l2",
+          "title": "Momentum candles (Marubozu, Spinning Top, Doji)"
+        },
+        {
+          "id": "m3-l3",
+          "title": "Reversal signals (Hammer, Shooting Star, Engulfing)"
+        },
+        {
+          "id": "m3-l4",
+          "title": "Context beats single candles"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Volume & Conviction",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3",
+        "m4-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m4-l1",
+          "title": "Reading volume bars & 20-period average"
+        },
+        {
+          "id": "m4-l2",
+          "title": "Price-volume confirmation"
+        },
+        {
+          "id": "m4-l3",
+          "title": "Low-volume rallies & climax spikes"
+        },
+        {
+          "id": "m4-l4",
+          "title": "Spotting operator / thin-liquidity traps"
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Multi-Timeframe Analysis",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3",
+        "m5-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m5-l1",
+          "title": "How one price series builds 5m/15m/1h/D/W"
+        },
+        {
+          "id": "m5-l2",
+          "title": "Matching timeframe to style"
+        },
+        {
+          "id": "m5-l3",
+          "title": "Why 1-minute charts are mostly noise"
+        },
+        {
+          "id": "m5-l4",
+          "title": "Top-down alignment"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Market Structure, Support & Resistance",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3",
+        "m6-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m6-l1",
+          "title": "Uptrend (HH/HL), downtrend (LH/LL) & ranges"
+        },
+        {
+          "id": "m6-l2",
+          "title": "Horizontal support & resistance zones"
+        },
+        {
+          "id": "m6-l3",
+          "title": "Role reversal (old resistance → new support)"
+        },
+        {
+          "id": "m6-l4",
+          "title": "Dynamic trendlines"
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Chart Patterns & Fake-Outs",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m7-l1",
+        "m7-l2",
+        "m7-l3",
+        "m7-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m7-l1",
+          "title": "Reversal patterns (Double Top/Bottom, Head & Shoulders)"
+        },
+        {
+          "id": "m7-l2",
+          "title": "Continuation patterns (Flags, Triangles, Channels)"
+        },
+        {
+          "id": "m7-l3",
+          "title": "Breakout confirmation checklist"
+        },
+        {
+          "id": "m7-l4",
+          "title": "Why patterns fail & how to spot fake-outs"
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Core Indicators Without Clutter",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m8-l1",
+        "m8-l2",
+        "m8-l3",
+        "m8-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m8-l1",
+          "title": "Moving averages (20/50/200 EMA & trend filter)"
+        },
+        {
+          "id": "m8-l2",
+          "title": "RSI (momentum, 40–60 zones & divergence)"
+        },
+        {
+          "id": "m8-l3",
+          "title": "MACD (trend shift & histogram)"
+        },
+        {
+          "id": "m8-l4",
+          "title": "Indicator lag & why stacking 10 hurts"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "Fundamentals I: Reading Financial Statements",
+      "lessonCount": 6,
+      "lessonIds": [
+        "m9-l1",
+        "m9-l2",
+        "m9-l3",
+        "m9-l4",
+        "m9-l5",
+        "m9-l6"
+      ],
+      "lessons": [
+        {
+          "id": "m9-l1",
+          "title": "Why fundamentals matter & where statements live"
+        },
+        {
+          "id": "m9-l2",
+          "title": "Profit & Loss: revenue → expenses → operating profit → PAT"
+        },
+        {
+          "id": "m9-l3",
+          "title": "Balance sheet: assets, liabilities & equity"
+        },
+        {
+          "id": "m9-l4",
+          "title": "Cash flow statement: operating, investing & financing"
+        },
+        {
+          "id": "m9-l5",
+          "title": "Revenue & profit growth (YoY and QoQ)"
+        },
+        {
+          "id": "m9-l6",
+          "title": "Quarterly results reading"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Fundamentals II: Ratios, Valuation & Red Flags",
+      "lessonCount": 8,
+      "lessonIds": [
+        "m10-l1",
+        "m10-l2",
+        "m10-l3",
+        "m10-l4",
+        "m10-l5",
+        "m10-l6",
+        "m10-l7",
+        "m10-l8"
+      ],
+      "lessons": [
+        {
+          "id": "m10-l1",
+          "title": "EPS & earnings-based ratios (P/E, PEG)"
+        },
+        {
+          "id": "m10-l2",
+          "title": "P/B & return ratios (ROE, ROCE)"
+        },
+        {
+          "id": "m10-l3",
+          "title": "Margins, debt-to-equity & current ratio"
+        },
+        {
+          "id": "m10-l4",
+          "title": "Promoter holding & pledging"
+        },
+        {
+          "id": "m10-l5",
+          "title": "Peer comparison"
+        },
+        {
+          "id": "m10-l6",
+          "title": "Valuation checks: P/E vs peers & own history"
+        },
+        {
+          "id": "m10-l7",
+          "title": "DCF-lite intuition"
+        },
+        {
+          "id": "m10-l8",
+          "title": "Fundamental red flags"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Risk Management & Event Risk",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m11-l1",
+        "m11-l2",
+        "m11-l3",
+        "m11-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m11-l1",
+          "title": "Event risk (quarterly results, RBI policy, Budget gaps)"
+        },
+        {
+          "id": "m11-l2",
+          "title": "The 1–2% risk rule"
+        },
+        {
+          "id": "m11-l3",
+          "title": "Position sizing & risk:reward"
+        },
+        {
+          "id": "m11-l4",
+          "title": "Keeping a simple trade journal"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "F&O Foundations & Leverage Risk",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m12-l1",
+        "m12-l2",
+        "m12-l3",
+        "m12-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m12-l1",
+          "title": "Futures vs options (calls & puts) & lot sizes"
+        },
+        {
+          "id": "m12-l2",
+          "title": "Weekly/monthly expiry, ITM/ATM/OTM"
+        },
+        {
+          "id": "m12-l3",
+          "title": "Intrinsic value vs time value (theta decay)"
+        },
+        {
+          "id": "m12-l4",
+          "title": "Greeks-lite (delta, theta, IV) & SEBI's 93% loss reality"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "Reading the Option Chain",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m13-l1",
+        "m13-l2",
+        "m13-l3",
+        "m13-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m13-l1",
+          "title": "Anatomy of an option chain"
+        },
+        {
+          "id": "m13-l2",
+          "title": "Highest call OI = resistance, highest put OI = support"
+        },
+        {
+          "id": "m13-l3",
+          "title": "Change in OI (shifting levels)"
+        },
+        {
+          "id": "m13-l4",
+          "title": "Put-call ratio (PCR), max pain & IV crush"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "The Four OI Buildups",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m14-l1",
+        "m14-l2",
+        "m14-l3",
+        "m14-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m14-l1",
+          "title": "Long buildup (price ↑ + OI ↑)"
+        },
+        {
+          "id": "m14-l2",
+          "title": "Short buildup (price ↓ + OI ↑)"
+        },
+        {
+          "id": "m14-l3",
+          "title": "Short covering (price ↑ + OI ↓)"
+        },
+        {
+          "id": "m14-l4",
+          "title": "Long unwinding (price ↓ + OI ↓) & why OI alone is never a signal"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "Traps, Scams & Finfluencer Red Flags",
+      "lessonCount": 4,
+      "lessonIds": [
+        "m15-l1",
+        "m15-l2",
+        "m15-l3",
+        "m15-l4"
+      ],
+      "lessons": [
+        {
+          "id": "m15-l1",
+          "title": "Telegram/WhatsApp pump-and-dump mechanics"
+        },
+        {
+          "id": "m15-l2",
+          "title": "Fake/edited P&L & selective screenshot bias"
+        },
+        {
+          "id": "m15-l3",
+          "title": "'Guaranteed returns' & unregistered advisory red flags"
+        },
+        {
+          "id": "m15-l4",
+          "title": "Illiquid far-OTM traps & emotional biases"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "Capstone: Market Replay & Decode the Tip",
+      "lessonCount": 3,
+      "lessonIds": [
+        "m16-l1",
+        "m16-l2",
+        "m16-l3"
+      ],
+      "lessons": [
+        {
+          "id": "m16-l1",
+          "title": "Full-day Market Replay sandbox"
+        },
+        {
+          "id": "m16-l2",
+          "title": "The 8-point tip verification checklist"
+        },
+        {
+          "id": "m16-l3",
+          "title": "Final challenge: 5 unseen synthetic tips"
+        }
+      ]
+    }
+  ]
+}

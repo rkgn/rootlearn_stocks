@@ -1,0 +1,1274 @@
+{
+  "moduleId": "M1",
+  "title": "Stock Market Basics for Absolute Beginners",
+  "lessonCount": 12,
+  "masteryPass": 8,
+  "storyBeat": "Before the Telegram tip arrives: What is the share market, and how does my money actually get into a company?",
+  "outcome": "Open, fund and use a demat + trading account knowingly; understand settlement, charges, corporate actions, and when a mutual fund/SIP is the better choice.",
+  "lessons": [
+    {
+      "id": "m1-l1",
+      "moduleId": "M1",
+      "index": 1,
+      "title": "What a share is & why companies list",
+      "outcome": "Explain a share as part-ownership and why companies raise money by listing.",
+      "cards": [
+        {
+          "id": "m1-l1-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "A share is a small piece of a company.",
+          "body": "If a company has 1,000 shares and you own 10, you own 1% of that company. You share in its profits and its risks. You do not lend the company money, and you are not promised a fixed return."
+        },
+        {
+          "id": "m1-l1-c2",
+          "kind": "concept",
+          "kicker": "WHY LIST",
+          "title": "Companies list to raise money from many owners.",
+          "body": "An IPO sells new shares to the public. Later, those shares trade between investors on an exchange. The company does not receive the money each time a share changes hands after listing."
+        },
+        {
+          "id": "m1-l1-c3",
+          "kind": "concept",
+          "kicker": "REMEMBER",
+          "title": "Ownership is not a loan and not a deposit.",
+          "body": "A fixed deposit pays a contracted rate. A share can rise, fall, or pay a dividend only if the company declares one. Price moves because buyers and sellers disagree about value."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l1-d1",
+          "type": "CHOICE",
+          "prompt": "A share of a company means…",
+          "options": [
+            "A loan you give the company",
+            "Part-ownership of the company",
+            "A fixed deposit"
+          ],
+          "correctIndex": 1,
+          "why": "A share is part-ownership. It is not a loan and it is not a deposit."
+        },
+        {
+          "id": "m1-l1-d2",
+          "type": "CHOICE",
+          "prompt": "After a company is listed, who usually receives the money when you buy a share on the exchange?",
+          "options": [
+            "The company, every time",
+            "The investor who sold that share",
+            "SEBI"
+          ],
+          "correctIndex": 1,
+          "why": "After listing, exchange trades are between investors. The company raised money at the IPO, not on every later trade."
+        },
+        {
+          "id": "m1-l1-d3",
+          "type": "CHOICE",
+          "prompt": "You own 10 of a company's 1,000 shares. What do you own?",
+          "options": [
+            "10% of the company",
+            "1% of the company",
+            "The whole company"
+          ],
+          "correctIndex": 1,
+          "why": "10 out of 1,000 is 1%."
+        },
+        {
+          "id": "m1-l1-d4",
+          "type": "PREDICT_REPLAY",
+          "prompt": "APEXIND (SIM) just reported weaker sales. Before the next session, what is the more likely direction if sellers outnumber buyers?",
+          "why": "A share price falls when more people want to sell than buy at the current price. This is a practice chart, not a forecast.",
+          "candles": [
+            {
+              "open": 420,
+              "high": 424,
+              "low": 416,
+              "close": 418
+            },
+            {
+              "open": 418,
+              "high": 419,
+              "low": 408,
+              "close": 410
+            },
+            {
+              "open": 410,
+              "high": 412,
+              "low": 401,
+              "close": 404
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1-l2",
+      "moduleId": "M1",
+      "index": 2,
+      "title": "The stock exchange (NSE & BSE) and SEBI's role",
+      "outcome": "Describe how an exchange matches buyers and sellers and how SEBI regulates the market and protects investors.",
+      "cards": [
+        {
+          "id": "m1-l2-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "The exchange is a marketplace, not the company.",
+          "body": "NSE and BSE bring buy and sell orders together and match them by price and time. The exchange does not decide whether a share is a good buy."
+        },
+        {
+          "id": "m1-l2-c2",
+          "kind": "concept",
+          "kicker": "SEBI",
+          "title": "SEBI is the market regulator.",
+          "body": "SEBI writes and enforces rules for exchanges, brokers, listed companies and intermediaries. It does not guarantee profits, and it does not pick stocks for you."
+        },
+        {
+          "id": "m1-l2-c3",
+          "kind": "concept",
+          "kicker": "PROTECT",
+          "title": "Rules exist so the market stays fair and orderly.",
+          "body": "Disclosure rules, settlement rules and broker rules reduce some risks. They do not remove the risk that a share price falls."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l2-d1",
+          "type": "CHOICE",
+          "prompt": "What does a stock exchange mainly do?",
+          "options": [
+            "Guarantee a profit on every trade",
+            "Match buy and sell orders",
+            "Lend money to companies"
+          ],
+          "correctIndex": 1,
+          "why": "The exchange matches orders. It does not guarantee profit."
+        },
+        {
+          "id": "m1-l2-d2",
+          "type": "CHOICE",
+          "prompt": "SEBI's role is to…",
+          "options": [
+            "Recommend which shares to buy",
+            "Regulate the securities market and protect investors",
+            "Set every share's daily price"
+          ],
+          "correctIndex": 1,
+          "why": "SEBI regulates. It does not recommend stocks or set prices."
+        },
+        {
+          "id": "m1-l2-d3",
+          "type": "CHOICE",
+          "prompt": "If NSE is closed for a holiday, what happens to a normal equity order?",
+          "options": [
+            "It still matches instantly",
+            "It waits until the exchange is open",
+            "SEBI fills it"
+          ],
+          "correctIndex": 1,
+          "why": "Orders match only while the exchange is open for that segment."
+        },
+        {
+          "id": "m1-l2-d4",
+          "type": "CONCEPT_SORT",
+          "prompt": "Sort each job: exchange, or SEBI?",
+          "categories": [
+            "EXCHANGE",
+            "SEBI"
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "Matches a buy order with a sell order",
+              "category": "EXCHANGE"
+            },
+            {
+              "id": "i2",
+              "text": "Writes rules for brokers and listed companies",
+              "category": "SEBI"
+            },
+            {
+              "id": "i3",
+              "text": "Publishes the day's traded prices",
+              "category": "EXCHANGE"
+            },
+            {
+              "id": "i4",
+              "text": "Can penalise a broker for breaking market rules",
+              "category": "SEBI"
+            }
+          ],
+          "why": "The exchange runs the marketplace. SEBI regulates the people and firms in it.",
+          "grading": {
+            "passThreshold": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1-l3",
+      "moduleId": "M1",
+      "index": 3,
+      "title": "Broker, demat account & trading account",
+      "outcome": "Tell the broker, trading account and demat account apart and say what each one holds.",
+      "cards": [
+        {
+          "id": "m1-l3-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "Three names, three jobs.",
+          "body": "The broker is the firm whose app you use. The trading account holds cash for buying and selling. The demat account holds the shares you own."
+        },
+        {
+          "id": "m1-l3-c2",
+          "kind": "concept",
+          "kicker": "FLOW",
+          "title": "Money and shares travel separately.",
+          "body": "You add money to the trading account. After a delivery buy settles, shares appear in the demat account. Selling reverses that path."
+        },
+        {
+          "id": "m1-l3-c3",
+          "kind": "concept",
+          "kicker": "CHECK",
+          "title": "A broker login is not the same as owning shares.",
+          "body": "Until settlement, a bought share may not yet be in demat. Always know which account holds cash and which holds shares."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l3-d1",
+          "type": "CONCEPT_SORT",
+          "prompt": "Sort each item: broker, trading account, or demat account?",
+          "categories": [
+            "BROKER",
+            "TRADING ACCOUNT",
+            "DEMAT ACCOUNT"
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "The app that places your order",
+              "category": "BROKER"
+            },
+            {
+              "id": "i2",
+              "text": "Holds cash used to buy shares",
+              "category": "TRADING ACCOUNT"
+            },
+            {
+              "id": "i3",
+              "text": "Holds the shares you own",
+              "category": "DEMAT ACCOUNT"
+            },
+            {
+              "id": "i4",
+              "text": "Receives shares after T+1 delivery settlement",
+              "category": "DEMAT ACCOUNT"
+            }
+          ],
+          "why": "Broker places orders. Trading account holds cash. Demat holds shares.",
+          "grading": {
+            "passThreshold": 3
+          }
+        },
+        {
+          "id": "m1-l3-d2",
+          "type": "CHOICE",
+          "prompt": "Where do delivery shares sit after settlement?",
+          "options": [
+            "Trading account",
+            "Demat account",
+            "The exchange's own account forever"
+          ],
+          "correctIndex": 1,
+          "why": "Settled delivery shares are credited to demat."
+        },
+        {
+          "id": "m1-l3-d3",
+          "type": "CHOICE",
+          "prompt": "You want to buy shares. Which balance must cover the purchase?",
+          "options": [
+            "Demat share balance",
+            "Trading-account cash",
+            "Your mutual-fund SIP"
+          ],
+          "correctIndex": 1,
+          "why": "A buy needs cash in the trading account, subject to the broker's rules."
+        },
+        {
+          "id": "m1-l3-d4",
+          "type": "CHOICE",
+          "prompt": "The broker's job is to…",
+          "options": [
+            "Guarantee your returns",
+            "Place orders and maintain your accounts",
+            "Set NSE prices"
+          ],
+          "correctIndex": 1,
+          "why": "A broker intermediates. It does not guarantee returns."
+        }
+      ]
+    },
+    {
+      "id": "m1-l4",
+      "moduleId": "M1",
+      "index": 4,
+      "title": "How to open an account (KYC)",
+      "outcome": "List the KYC steps and documents, and recognise fake 'account opening' or 'demat update' phishing messages.",
+      "cards": [
+        {
+          "id": "m1-l4-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "KYC proves who you are before an account opens.",
+          "body": "A broker or depository participant checks identity, address, PAN and bank details. This is required. It is not optional paperwork."
+        },
+        {
+          "id": "m1-l4-c2",
+          "kind": "concept",
+          "kicker": "STEPS",
+          "title": "Typical KYC steps.",
+          "body": "Fill the form, share PAN and address proof, complete in-person or video verification if asked, link a bank account, and e-sign. Keep copies of what you submitted."
+        },
+        {
+          "id": "m1-l4-c3",
+          "kind": "concept",
+          "kicker": "PHISHING",
+          "title": "A real KYC request does not arrive as a panic SMS.",
+          "body": "Messages that say your demat will be frozen unless you tap a link, share an OTP, or pay a 'reactivation fee' are a common scam. Open the official app yourself."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l4-d1",
+          "type": "CHOICE",
+          "prompt": "Why is KYC required?",
+          "options": [
+            "To guarantee IPO allotment",
+            "To verify identity before an account opens",
+            "To set the share price"
+          ],
+          "correctIndex": 1,
+          "why": "KYC verifies identity. It does not guarantee allotment or prices."
+        },
+        {
+          "id": "m1-l4-d2",
+          "type": "CHOICE",
+          "prompt": "An SMS says: 'Your demat will be blocked today. Tap this link and share the OTP.' What should you do?",
+          "options": [
+            "Tap the link quickly",
+            "Ignore the link and check the official app or broker",
+            "Share the OTP so the account stays open"
+          ],
+          "correctIndex": 1,
+          "why": "OTP and freeze threats are classic phishing. Use the official channel."
+        },
+        {
+          "id": "m1-l4-d3",
+          "type": "CHOICE",
+          "prompt": "Which document is normally part of Indian KYC?",
+          "options": [
+            "PAN",
+            "A Telegram tip",
+            "A friend's brokerage password"
+          ],
+          "correctIndex": 0,
+          "why": "PAN is a standard KYC document. Passwords and tips are not."
+        },
+        {
+          "id": "m1-l4-d4",
+          "type": "CONCEPT_SORT",
+          "prompt": "Sort each message: real KYC step, or phishing?",
+          "categories": [
+            "KYC STEP",
+            "PHISHING"
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "Broker asks you to e-sign the account form inside its official app",
+              "category": "KYC STEP"
+            },
+            {
+              "id": "i2",
+              "text": "Unknown number asks for OTP to 'update KYC'",
+              "category": "PHISHING"
+            },
+            {
+              "id": "i3",
+              "text": "You upload PAN and address proof on the broker's site",
+              "category": "KYC STEP"
+            },
+            {
+              "id": "i4",
+              "text": "A link says pay ₹499 today or demat closes",
+              "category": "PHISHING"
+            }
+          ],
+          "why": "Real KYC happens on the official channel. Urgency, OTPs and surprise fees are warning signs.",
+          "grading": {
+            "passThreshold": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1-l5",
+      "moduleId": "M1",
+      "index": 5,
+      "title": "Sensex & Nifty: what an index tells you",
+      "outcome": "Read an index move as the market's overall direction, not one stock's.",
+      "cards": [
+        {
+          "id": "m1-l5-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "An index is a basket, not one company.",
+          "body": "Sensex tracks 30 large BSE companies. Nifty 50 tracks 50 large NSE companies. A 1% index move means the basket moved, not that every share moved 1%."
+        },
+        {
+          "id": "m1-l5-c2",
+          "kind": "concept",
+          "kicker": "USE",
+          "title": "Use an index as context.",
+          "body": "If Nifty is down and one stock is up, that stock is moving against the broad market that day. The index does not tell you whether to buy that stock."
+        },
+        {
+          "id": "m1-l5-c3",
+          "kind": "concept",
+          "kicker": "LIMIT",
+          "title": "An index can hide weak stocks.",
+          "body": "A few large companies can lift the index while many smaller stocks fall. Always look at the share itself as well."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l5-d1",
+          "type": "CHOICE",
+          "prompt": "Nifty falls 1% today. What does that tell you?",
+          "options": [
+            "Every NSE stock fell 1%",
+            "The Nifty basket fell about 1%",
+            "SEBI cut prices by 1%"
+          ],
+          "correctIndex": 1,
+          "why": "An index move is the basket's move, not every constituent's move."
+        },
+        {
+          "id": "m1-l5-d2",
+          "type": "CHOICE",
+          "prompt": "Sensex is mainly a gauge of…",
+          "options": [
+            "One company's profit",
+            "A set of large listed companies",
+            "Your demat balance"
+          ],
+          "correctIndex": 1,
+          "why": "Sensex is a basket of large companies."
+        },
+        {
+          "id": "m1-l5-d3",
+          "type": "CHOICE",
+          "prompt": "APEXIND (SIM) rises while Nifty falls. What is true?",
+          "options": [
+            "The index must be wrong",
+            "One stock can move differently from the basket",
+            "Nifty always copies every stock"
+          ],
+          "correctIndex": 1,
+          "why": "A single stock can diverge from the index."
+        },
+        {
+          "id": "m1-l5-d4",
+          "type": "PREDICT_REPLAY",
+          "prompt": "The practice chart shows the Nifty-SIM basket drifting lower across three sessions. What is the basket doing?",
+          "why": "Lower closes across the sessions mean the basket moved down. This is not a trading signal.",
+          "candles": [
+            {
+              "open": 22100,
+              "high": 22140,
+              "low": 21980,
+              "close": 22010
+            },
+            {
+              "open": 22010,
+              "high": 22040,
+              "low": 21860,
+              "close": 21900
+            },
+            {
+              "open": 21900,
+              "high": 21920,
+              "low": 21740,
+              "close": 21780
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1-l6",
+      "moduleId": "M1",
+      "index": 6,
+      "title": "How buying and selling works & T+1 settlement",
+      "outcome": "Trace an order from tap to settlement and know when shares and money actually arrive (T+1).",
+      "cards": [
+        {
+          "id": "m1-l6-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "When you tap Buy, you never deal with the company directly.",
+          "body": "Your broker passes the order to the exchange, which matches it with someone selling that share.",
+          "bullets": [
+            {
+              "title": "Broker",
+              "detail": "Your app. Places orders for you."
+            },
+            {
+              "title": "Exchange",
+              "detail": "NSE or BSE. Matches buyers and sellers."
+            },
+            {
+              "title": "Demat account",
+              "detail": "Holds the shares you own."
+            }
+          ]
+        },
+        {
+          "id": "m1-l6-c2",
+          "kind": "orderFlow",
+          "kicker": "WATCH",
+          "title": "Buy 10 shares of APEXIND (SIM) at ₹420",
+          "body": "Money leaves your trading account, and the shares arrive in your demat account the next working day. That delay is called T+1 settlement."
+        },
+        {
+          "id": "m1-l6-c3",
+          "kind": "concept",
+          "kicker": "SELL",
+          "title": "Selling reverses the path.",
+          "body": "On a delivery sell, shares leave demat and sale proceeds arrive after settlement, minus charges. The match happens on the trade day. Settlement is later."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l6-d1",
+          "type": "CHOICE",
+          "prompt": "You bought 10 shares on Monday. When do they show in your demat account?",
+          "options": [
+            "The same second",
+            "Next working day (T+1)",
+            "After 7 days"
+          ],
+          "correctIndex": 1,
+          "why": "Indian equity delivery settlement is T+1, the next working day."
+        },
+        {
+          "id": "m1-l6-d2",
+          "type": "CHOICE",
+          "prompt": "Who matches your buy order with a seller?",
+          "options": [
+            "The company",
+            "The exchange",
+            "Your bank"
+          ],
+          "correctIndex": 1,
+          "why": "The exchange matches the order. The broker sends it there."
+        },
+        {
+          "id": "m1-l6-d3",
+          "type": "CHOICE",
+          "prompt": "On trade day, before settlement, what is true?",
+          "options": [
+            "Shares are already in demat",
+            "The order can be matched, but settlement is still pending",
+            "SEBI holds the shares"
+          ],
+          "correctIndex": 1,
+          "why": "Matching and settlement are separate steps."
+        },
+        {
+          "id": "m1-l6-d4",
+          "type": "CHOICE",
+          "prompt": "T+1 means…",
+          "options": [
+            "Trade day plus one working day",
+            "Trade day plus one hour",
+            "The tip expires in one day"
+          ],
+          "correctIndex": 0,
+          "why": "T is the trade day. +1 is the next working day."
+        }
+      ]
+    },
+    {
+      "id": "m1-l7",
+      "moduleId": "M1",
+      "index": 7,
+      "title": "Charges: brokerage, STT, exchange, GST, stamp duty & DP charges",
+      "outcome": "Compute the round-trip cost of a trade and the breakeven price after charges.",
+      "cards": [
+        {
+          "id": "m1-l7-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "A small gain can disappear into charges.",
+          "body": "A round trip can include brokerage, STT, exchange transaction charges, SEBI fees, GST on fees, stamp duty on the buy, and DP charges when delivery shares are sold."
+        },
+        {
+          "id": "m1-l7-c2",
+          "kind": "concept",
+          "kicker": "WHERE",
+          "title": "Rates live in the charge schedule, not in a guess.",
+          "body": "This lesson uses a practice discount-broker schedule. Real brokers publish their own rates. Always read the contract note."
+        },
+        {
+          "id": "m1-l7-c3",
+          "kind": "concept",
+          "kicker": "BREAKEVEN",
+          "title": "Breakeven is above the buy price.",
+          "body": "To get back to zero you must sell high enough to cover both the buy and the sell charges. The sell price equal to the buy price is not breakeven."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l7-d1",
+          "type": "CHARGES_CALCULATOR",
+          "mode": "DELIVERY",
+          "buyPrice": 420.0,
+          "sellPrice": 430.0,
+          "quantity": 100,
+          "chargeScheduleId": "equity_delivery_discount_broker_v1",
+          "ask": "BREAKEVEN_SELL_PRICE",
+          "prompt": "You bought 100 shares at ₹420 for delivery. What sell price gets you back to zero after all charges?",
+          "why": "STT on both sides, stamp duty, exchange and SEBI fees, GST on fees, and DP charges on selling all eat into a small gain.",
+          "grading": {
+            "tolerancePct": 0.02,
+            "computedBy": "chargeSchedule"
+          }
+        },
+        {
+          "id": "m1-l7-d2",
+          "type": "CHOICE",
+          "prompt": "DP charges on a delivery trade usually apply when you…",
+          "options": [
+            "Buy and hold",
+            "Sell shares from demat",
+            "Open the app"
+          ],
+          "correctIndex": 1,
+          "why": "DP charges are typically levied when delivery shares are debited on a sell."
+        },
+        {
+          "id": "m1-l7-d3",
+          "type": "CHOICE",
+          "prompt": "GST on a contract note is charged on…",
+          "options": [
+            "The full share value",
+            "Brokerage and certain fees",
+            "The company's profit"
+          ],
+          "correctIndex": 1,
+          "why": "GST applies to brokerage and specified fees, not to the entire turnover."
+        },
+        {
+          "id": "m1-l7-d4",
+          "type": "CHOICE",
+          "prompt": "You sell at the same price you bought. After charges, the result is usually…",
+          "options": [
+            "Exactly zero",
+            "A small loss",
+            "A guaranteed profit"
+          ],
+          "correctIndex": 1,
+          "why": "Charges make a flat round trip a small loss."
+        }
+      ]
+    },
+    {
+      "id": "m1-l8",
+      "moduleId": "M1",
+      "index": 8,
+      "title": "Delivery vs intraday",
+      "outcome": "Choose correctly between delivery and intraday and explain the extra risk of intraday and margin.",
+      "cards": [
+        {
+          "id": "m1-l8-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "Delivery means you keep the shares.",
+          "body": "A delivery buy is meant to settle into demat. You can hold overnight. Charges and STT differ from intraday."
+        },
+        {
+          "id": "m1-l8-c2",
+          "kind": "concept",
+          "kicker": "INTRADAY",
+          "title": "Intraday means the position is closed the same day.",
+          "body": "You do not intend to take delivery. If the position is not squared off, the broker's rules decide what happens, and that can be costly."
+        },
+        {
+          "id": "m1-l8-c3",
+          "kind": "concept",
+          "kicker": "RISK",
+          "title": "Margin makes gains and losses larger relative to your cash.",
+          "body": "Intraday often uses leverage. A small price move can wipe out the margin. Delivery still has price risk, without that same-day leverage."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l8-d1",
+          "type": "CONCEPT_SORT",
+          "prompt": "Sort each plan: delivery, or intraday?",
+          "categories": [
+            "DELIVERY",
+            "INTRADAY"
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "Buy and hold the shares for two years",
+              "category": "DELIVERY"
+            },
+            {
+              "id": "i2",
+              "text": "Buy at 10:15 and sell before the close today",
+              "category": "INTRADAY"
+            },
+            {
+              "id": "i3",
+              "text": "Take shares into demat after T+1",
+              "category": "DELIVERY"
+            },
+            {
+              "id": "i4",
+              "text": "Use same-day margin and square off before close",
+              "category": "INTRADAY"
+            }
+          ],
+          "why": "Delivery settles into holdings. Intraday is opened and closed the same day.",
+          "grading": {
+            "passThreshold": 3
+          }
+        },
+        {
+          "id": "m1-l8-d2",
+          "type": "CHOICE",
+          "prompt": "Which choice takes delivery of shares?",
+          "options": [
+            "Intraday",
+            "Delivery",
+            "A cancelled order"
+          ],
+          "correctIndex": 1,
+          "why": "Delivery is the product that settles shares into demat."
+        },
+        {
+          "id": "m1-l8-d3",
+          "type": "CHOICE",
+          "prompt": "The extra risk of leveraged intraday is…",
+          "options": [
+            "Losses can exceed the cash you put up as margin",
+            "Shares can never fall",
+            "SEBI refunds losses"
+          ],
+          "correctIndex": 0,
+          "why": "Leverage magnifies losses relative to the margin posted."
+        },
+        {
+          "id": "m1-l8-d4",
+          "type": "CHOICE",
+          "prompt": "You meant to hold for a year but selected intraday by mistake. What is the problem?",
+          "options": [
+            "Nothing changes",
+            "The broker may square off the position the same day",
+            "The shares become a fixed deposit"
+          ],
+          "correctIndex": 1,
+          "why": "Product type changes settlement and holding. Check it before you place the order."
+        }
+      ]
+    },
+    {
+      "id": "m1-l9",
+      "moduleId": "M1",
+      "index": 9,
+      "title": "IPOs: applying, allotment & listing",
+      "outcome": "Explain IPO price bands, allotment and listing-day risk, and ignore 'guaranteed IPO allotment' claims.",
+      "cards": [
+        {
+          "id": "m1-l9-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "An IPO is the first sale of shares to the public.",
+          "body": "The company offers shares in a price band. You apply. If demand is high, allotment can be partial or zero. Listing day is the first exchange trade."
+        },
+        {
+          "id": "m1-l9-c2",
+          "kind": "concept",
+          "kicker": "ALLOTMENT",
+          "title": "Applying is not the same as receiving shares.",
+          "body": "Oversubscribed IPOs use the exchange allotment process. No message, agent or tip can guarantee allotment."
+        },
+        {
+          "id": "m1-l9-c3",
+          "kind": "concept",
+          "kicker": "LISTING",
+          "title": "Listing price can open above or below the issue price.",
+          "body": "A listing gain is not guaranteed. The share can also list below the price you paid."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l9-d1",
+          "type": "CHOICE",
+          "prompt": "You applied for an IPO. What is certain?",
+          "options": [
+            "You will receive every share you asked for",
+            "You might receive some, all, or none",
+            "SEBI guarantees a listing gain"
+          ],
+          "correctIndex": 1,
+          "why": "Allotment depends on demand and the allotment rules."
+        },
+        {
+          "id": "m1-l9-d2",
+          "type": "CHOICE",
+          "prompt": "A message says 'Guaranteed IPO allotment, pay now.' What is the right reading?",
+          "options": [
+            "A normal broker service",
+            "A red flag. Allotment cannot be guaranteed that way",
+            "A SEBI order"
+          ],
+          "correctIndex": 1,
+          "why": "Guaranteed allotment claims are a scam pattern."
+        },
+        {
+          "id": "m1-l9-d3",
+          "type": "CHOICE",
+          "prompt": "The price band is ₹100–₹105. What does that mean?",
+          "options": [
+            "You may bid within that band",
+            "The share must list at ₹105",
+            "The company will buy shares back at ₹100"
+          ],
+          "correctIndex": 0,
+          "why": "The band is the allowed bid range, not a listing promise."
+        },
+        {
+          "id": "m1-l9-d4",
+          "type": "CHOICE",
+          "prompt": "Listing day risk means…",
+          "options": [
+            "The first traded price can be below the issue price",
+            "The share cannot fall on listing day",
+            "Allotment always arrives before listing"
+          ],
+          "correctIndex": 0,
+          "why": "Listing can disappoint. There is no guaranteed first-day gain."
+        }
+      ]
+    },
+    {
+      "id": "m1-l10",
+      "moduleId": "M1",
+      "index": 10,
+      "title": "Dividends, splits & bonus shares",
+      "outcome": "Predict how a dividend, split or bonus changes share count and price, and why splits don't create wealth.",
+      "cards": [
+        {
+          "id": "m1-l10-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "A split or bonus changes the pieces, not the pizza.",
+          "body": "A 1:5 split turns 1 share into 5, and the price adjusts to about one-fifth, before later market moves. You do not become five times richer because the share count rose."
+        },
+        {
+          "id": "m1-l10-c2",
+          "kind": "concept",
+          "kicker": "BONUS",
+          "title": "A bonus issue gives extra shares from the company's reserves.",
+          "body": "A 1:1 bonus doubles the share count and the price adjusts down. Total holding value stays about the same at the adjustment."
+        },
+        {
+          "id": "m1-l10-c3",
+          "kind": "concept",
+          "kicker": "DIVIDEND",
+          "title": "A dividend pays cash, and the price usually adjusts on the ex-date.",
+          "body": "You receive cash per share. The share price typically drops by about the dividend, so the cash is not free extra wealth on that day."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l10-d1",
+          "type": "CORPORATE_ACTION_SIM",
+          "holding": {
+            "symbol": "APEXIND (SIM)",
+            "shares": 50,
+            "price": 800.0
+          },
+          "event": {
+            "kind": "SPLIT",
+            "from": 1,
+            "to": 5
+          },
+          "prompt": "APEXIND announces a 1:5 stock split. After the split, how many shares do you hold, and roughly at what price?",
+          "grading": {
+            "expectedShares": 250,
+            "expectedPrice": 160.0,
+            "expectedValue": 40000.0,
+            "priceTolerancePct": 0.01
+          },
+          "why": "A 1:5 split multiplies shares by 5 and divides price by 5. Holding value stays about ₹40,000 before later market moves."
+        },
+        {
+          "id": "m1-l10-d2",
+          "type": "CORPORATE_ACTION_SIM",
+          "holding": {
+            "symbol": "APEXIND (SIM)",
+            "shares": 50,
+            "price": 800.0
+          },
+          "event": {
+            "kind": "BONUS",
+            "from": 1,
+            "to": 1
+          },
+          "prompt": "APEXIND announces a 1:1 bonus. After the bonus, how many shares do you hold, at what adjusted price, and what is the holding value?",
+          "grading": {
+            "expectedShares": 100,
+            "expectedPrice": 400.0,
+            "expectedValue": 40000.0,
+            "priceTolerancePct": 0.01
+          },
+          "why": "A 1:1 bonus doubles shares and halves the adjusted price. Value stays about the same."
+        },
+        {
+          "id": "m1-l10-d3",
+          "type": "CHOICE",
+          "prompt": "After a split, your share count rises. Your wealth…",
+          "options": [
+            "Rises by the same multiple automatically",
+            "Stays about the same until the market price moves later",
+            "Is paid out as a dividend"
+          ],
+          "correctIndex": 1,
+          "why": "Splits change count and price together. They do not create wealth by themselves."
+        },
+        {
+          "id": "m1-l10-d4",
+          "type": "CORPORATE_ACTION_SIM",
+          "holding": {
+            "symbol": "APEXIND (SIM)",
+            "shares": 50,
+            "price": 800.0
+          },
+          "event": {
+            "kind": "DIVIDEND",
+            "perShare": 10.0
+          },
+          "prompt": "APEXIND declares a ₹10 dividend. On the ex-date adjustment, what happens to share count, price and holding value, ignoring later market moves?",
+          "grading": {
+            "expectedShares": 50,
+            "expectedPrice": 790.0,
+            "expectedValue": 39500.0,
+            "priceTolerancePct": 0.01
+          },
+          "why": "Share count stays 50. Price adjusts by about ₹10 to ₹790. Holding value becomes ₹39,500, and ₹500 cash is paid."
+        }
+      ]
+    },
+    {
+      "id": "m1-l11",
+      "moduleId": "M1",
+      "index": 11,
+      "title": "Investing vs trading vs gambling",
+      "outcome": "Classify a behaviour as investing, trading or gambling by its time horizon, analysis and risk control.",
+      "cards": [
+        {
+          "id": "m1-l11-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "The product is not the whole story.",
+          "body": "Buying a share can be investing or trading. The difference is the plan: research, time horizon, and whether a loss is limited on purpose."
+        },
+        {
+          "id": "m1-l11-c2",
+          "kind": "concept",
+          "kicker": "THREE",
+          "title": "Investing, trading, gambling.",
+          "body": "Investing studies the business and can wait years. Trading follows a shorter plan with an exit. Gambling seeks a payoff without a researched edge or a loss limit."
+        },
+        {
+          "id": "m1-l11-c3",
+          "kind": "concept",
+          "kicker": "WARNING",
+          "title": "A tip with no stop and no reason is not a plan.",
+          "body": "Doubling size to win back a loss is a gambling pattern, even if the order is placed in a broker app."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l11-d1",
+          "type": "CONCEPT_SORT",
+          "prompt": "Sort each behaviour: investing, trading, or gambling?",
+          "categories": [
+            "INVESTING",
+            "TRADING",
+            "GAMBLING"
+          ],
+          "items": [
+            {
+              "id": "i1",
+              "text": "Buys a quality company after reading 5 years of results, holds 3 years",
+              "category": "INVESTING"
+            },
+            {
+              "id": "i2",
+              "text": "Buys on a daily-chart breakout with a stop-loss, exits within 2 weeks",
+              "category": "TRADING"
+            },
+            {
+              "id": "i3",
+              "text": "Buys far-OTM weekly options on a stranger's 'sure-shot' tip, no stop-loss",
+              "category": "GAMBLING"
+            },
+            {
+              "id": "i4",
+              "text": "Doubles position size to win back yesterday's loss",
+              "category": "GAMBLING"
+            }
+          ],
+          "why": "The difference is a researched plan, a time horizon and controlled risk, not the product itself.",
+          "grading": {
+            "passThreshold": 3
+          }
+        },
+        {
+          "id": "m1-l11-d2",
+          "type": "CHOICE",
+          "prompt": "Which habit is closest to gambling?",
+          "options": [
+            "Reading results before a long hold",
+            "Using a stop-loss on a two-week trade",
+            "Chasing a tip with no exit plan"
+          ],
+          "correctIndex": 2,
+          "why": "No research and no loss limit is gambling behaviour."
+        },
+        {
+          "id": "m1-l11-d3",
+          "type": "CHOICE",
+          "prompt": "A stop-loss on a short-term trade is mainly…",
+          "options": [
+            "A way to limit a planned loss",
+            "A guarantee of profit",
+            "A dividend"
+          ],
+          "correctIndex": 0,
+          "why": "A stop-loss limits loss. It does not guarantee profit."
+        },
+        {
+          "id": "m1-l11-d4",
+          "type": "CHOICE",
+          "prompt": "Holding a researched company for years is closest to…",
+          "options": [
+            "Investing",
+            "Same-day gambling",
+            "An IPO allotment"
+          ],
+          "correctIndex": 0,
+          "why": "Long horizon plus research is investing."
+        }
+      ]
+    },
+    {
+      "id": "m1-l12",
+      "moduleId": "M1",
+      "index": 12,
+      "title": "Mutual funds & SIPs as the alternative",
+      "outcome": "Explain mutual funds and SIPs as a diversified, lower-effort alternative to picking stocks.",
+      "cards": [
+        {
+          "id": "m1-l12-c1",
+          "kind": "concept",
+          "kicker": "THE IDEA",
+          "title": "A mutual fund pools money into a portfolio.",
+          "body": "You own units of the fund. The fund owns many securities. One company failing hurts less than if that company were your only holding."
+        },
+        {
+          "id": "m1-l12-c2",
+          "kind": "concept",
+          "kicker": "SIP",
+          "title": "A SIP invests a fixed amount on a schedule.",
+          "body": "You do not have to pick the day's price. A SIP does not guarantee a profit, and fund values still rise and fall."
+        },
+        {
+          "id": "m1-l12-c3",
+          "kind": "concept",
+          "kicker": "CHOICE",
+          "title": "Picking stocks is optional.",
+          "body": "If you do not want to study companies and charts, a diversified fund can be the simpler path. This app teaches how markets work. It does not tell you to buy a fund or a stock."
+        }
+      ],
+      "drills": [
+        {
+          "id": "m1-l12-d1",
+          "type": "CHOICE",
+          "prompt": "A mutual fund unit represents…",
+          "options": [
+            "A loan to one company",
+            "A share of a pooled portfolio",
+            "A guaranteed deposit"
+          ],
+          "correctIndex": 1,
+          "why": "Fund units are a claim on a pooled portfolio."
+        },
+        {
+          "id": "m1-l12-d2",
+          "type": "CHOICE",
+          "prompt": "A SIP…",
+          "options": [
+            "Guarantees a profit every month",
+            "Invests a set amount on a schedule",
+            "Removes all market risk"
+          ],
+          "correctIndex": 1,
+          "why": "A SIP is a schedule. It does not guarantee profit or remove risk."
+        },
+        {
+          "id": "m1-l12-d3",
+          "type": "CHOICE",
+          "prompt": "Why can a diversified fund be simpler than picking one stock?",
+          "options": [
+            "It cannot fall",
+            "One company's problem is a smaller part of the portfolio",
+            "SEBI sets a fixed return"
+          ],
+          "correctIndex": 1,
+          "why": "Diversification spreads company-specific risk. It does not remove market risk."
+        },
+        {
+          "id": "m1-l12-d4",
+          "type": "CHOICE",
+          "prompt": "This lesson's point is…",
+          "options": [
+            "Everyone must pick stocks",
+            "A fund or SIP is a valid alternative to picking stocks",
+            "SIPs are risk-free"
+          ],
+          "correctIndex": 1,
+          "why": "Funds and SIPs are an alternative. They are not risk-free."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "id": "m1-m1",
+      "prompt": "A share is…",
+      "options": [
+        "A loan to the company",
+        "Part-ownership of the company",
+        "A savings account"
+      ],
+      "correctIndex": 1,
+      "why": "A share is part-ownership."
+    },
+    {
+      "id": "m1-m2",
+      "prompt": "SEBI…",
+      "options": [
+        "Recommends stocks",
+        "Regulates the securities market",
+        "Guarantees profits"
+      ],
+      "correctIndex": 1,
+      "why": "SEBI regulates. It does not recommend stocks."
+    },
+    {
+      "id": "m1-m3",
+      "prompt": "Demat account holds…",
+      "options": [
+        "Only cash",
+        "Shares",
+        "Only mutual-fund SIPs"
+      ],
+      "correctIndex": 1,
+      "why": "Demat holds securities. Trading account holds cash for trades."
+    },
+    {
+      "id": "m1-m4",
+      "prompt": "A message asking for your OTP to 'update KYC' is…",
+      "options": [
+        "Normal KYC",
+        "A phishing warning sign",
+        "An exchange order"
+      ],
+      "correctIndex": 1,
+      "why": "Never share an OTP from an unexpected message."
+    },
+    {
+      "id": "m1-m5",
+      "prompt": "Nifty rising 1% means…",
+      "options": [
+        "Every stock rose 1%",
+        "The index basket rose about 1%",
+        "Your broker paid 1%"
+      ],
+      "correctIndex": 1,
+      "why": "An index is a basket."
+    },
+    {
+      "id": "m1-m6",
+      "prompt": "T+1 settlement means shares arrive…",
+      "options": [
+        "The same second",
+        "The next working day",
+        "After one year"
+      ],
+      "correctIndex": 1,
+      "why": "T+1 is the next working day."
+    },
+    {
+      "id": "m1-m7",
+      "prompt": "Selling at the buy price after charges usually leaves you…",
+      "options": [
+        "At a profit",
+        "At a small loss",
+        "Unchanged"
+      ],
+      "correctIndex": 1,
+      "why": "Charges make a flat round trip a loss."
+    },
+    {
+      "id": "m1-m8",
+      "prompt": "Intraday with margin…",
+      "options": [
+        "Removes risk",
+        "Can magnify losses",
+        "Guarantees delivery"
+      ],
+      "correctIndex": 1,
+      "why": "Leverage magnifies losses."
+    },
+    {
+      "id": "m1-m9",
+      "prompt": "A 1:5 split…",
+      "options": [
+        "Multiplies wealth by 5",
+        "Changes share count and adjusts price",
+        "Pays a dividend"
+      ],
+      "correctIndex": 1,
+      "why": "Splits change pieces, not wealth by themselves."
+    },
+    {
+      "id": "m1-m10",
+      "prompt": "A SIP…",
+      "options": [
+        "Is risk-free",
+        "Invests a set amount on a schedule",
+        "Guarantees allotment"
+      ],
+      "correctIndex": 1,
+      "why": "A SIP is a schedule, not a guarantee."
+    }
+  ]
+}

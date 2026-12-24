@@ -1,0 +1,21 @@
+{
+  "provider": "none",
+  "enabledGlobal": false,
+  "maxPerSession": 1,
+  "maxPerDay": 3,
+  "minIntervalSeconds": 480,
+  "noAdsInFirstNSessions": 1,
+  "noAdsDuringOnboarding": true,
+  "loadTimeoutMs": 4000,
+  "showTimeoutMs": 8000,
+  "rewardedEnabled": false,
+  "attRequired": false,
+  "consentFormRequired": false,
+  "placements": [
+    {"id": "post_lesson", "enabled": false, "format": "interstitial", "trigger": "after_lesson_result"},
+    {"id": "post_mastery", "enabled": false, "format": "interstitial", "trigger": "after_mastery_result"},
+    {"id": "post_daily_challenge", "enabled": false, "format": "interstitial", "trigger": "after_daily_challenge_result"},
+    {"id": "between_replay_sessions", "enabled": false, "format": "interstitial", "trigger": "between_replay_sessions"},
+    {"id": "rewarded_optional", "enabled": false, "format": "rewarded", "trigger": "user_opt_in"}
+  ]
+}
