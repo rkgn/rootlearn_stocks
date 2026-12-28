@@ -198,6 +198,12 @@ abstract final class RLChartDims {
   static const double prototypeHandleRadius = 11;
   static const double prototypeHandleHit = 40;
   static const double indicatorPaneHeight = 56;
-  static const double revealLead = 6;
+  // Half of the initial price window in multiples of the observed range.
+  static const double singleBarReplayRadius = 2.2;
+  static const double replayRadius = 0.9;
+  static const int revealLead = 6;
+  static const int stripLead = 5;
+  static const double referenceWidth = 350;
+  static const double drillHeightFraction = 0.4;
   static const List<double> prototypeGridFractions = <double>[0.2, 0.5, 0.8];
 }

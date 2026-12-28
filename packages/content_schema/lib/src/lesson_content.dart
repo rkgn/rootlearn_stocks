@@ -759,14 +759,6 @@ LessonDrill? _parseDrill(Object? raw, String path, List<ContentIssue> issues) {
       ),
     );
   }
-  if (type == 'PREDICT_REPLAY' && json['candles'] is! List) {
-    issues.add(
-      ContentIssue(
-        path: '$path.candles',
-        message: 'PREDICT_REPLAY needs candles',
-      ),
-    );
-  }
   final candles = <DrillCandle>[];
   final rawCandles = json['candles'];
   if (rawCandles is List) {
@@ -774,6 +766,15 @@ LessonDrill? _parseDrill(Object? raw, String path, List<ContentIssue> issues) {
       final candle = _parseCandle(rawCandles[i], '$path.candles[$i]', issues);
       if (candle != null) candles.add(candle);
     }
+  }
+  if (type == 'PREDICT_REPLAY' &&
+      (candles.length < 2 || candles.first.close <= 0)) {
+    issues.add(
+      ContentIssue(
+        path: '$path.candles',
+        message: 'PREDICT_REPLAY needs a positive entry close and at least one future candle',
+      ),
+    );
   }
   final strip = _string(json['strip']);
   if ((type == 'TAP_CHART' || type == 'TAP_PATTERN') &&

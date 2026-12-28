@@ -45,7 +45,7 @@ class _OrderFlowCardState extends State<OrderFlowCard> {
       _step = 3;
       return;
     }
-    _timer = Timer.periodic(context.rlMotion.chart, (_) {
+    _timer = Timer.periodic(RLMotion.orderFlowStep, (_) {
       if (!mounted) return;
       if (_step >= 3) {
         _timer?.cancel();
@@ -78,7 +78,11 @@ class _OrderFlowCardState extends State<OrderFlowCard> {
             for (var i = 0; i < _nodes.length; i++) ...[
               if (i > 0)
                 Expanded(
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: RLMotion.respectMotion(
+                      context,
+                      context.rlMotion.medium,
+                    ),
                     height: context.rlSpacing.xxs,
                     color: _step >= i ? colors.brand : colors.borderStrong,
                   ),
@@ -94,7 +98,11 @@ class _OrderFlowCardState extends State<OrderFlowCard> {
               Expanded(
                 child: Column(
                   children: [
-                    Container(
+                    AnimatedContainer(
+                      duration: RLMotion.respectMotion(
+                        context,
+                        context.rlMotion.medium,
+                      ),
                       height: context.rlSpacing.xxs + context.rlSpacing.xxs,
                       decoration: BoxDecoration(
                         color: _step >= i ? colors.brand : colors.borderSubtle,
@@ -150,7 +158,8 @@ class _Node extends StatelessWidget {
     final colors = context.rlColors;
     return Column(
       children: [
-        Container(
+        AnimatedContainer(
+          duration: RLMotion.respectMotion(context, context.rlMotion.medium),
           width: context.rlSpacing.giant,
           height: context.rlSpacing.giant,
           alignment: Alignment.center,

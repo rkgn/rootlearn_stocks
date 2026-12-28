@@ -3,8 +3,11 @@ import 'dart:math' as math;
 import 'package:content_schema/content_schema.dart';
 import 'package:flutter/material.dart';
 
+import 'package:rootlearn_stocks/core/theme/rl_chart_theme.dart';
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 /// Prototype lesson strip: candles, optional level, mark, and tap feedback.
 class RlStripChart extends StatelessWidget {
@@ -50,27 +53,43 @@ class RlStripChart extends StatelessWidget {
                           .clamp(0, candles.length - 1);
                   onPick!(index);
                 },
-          child: CustomPaint(
-            size: Size(width, height),
-            painter: _StripPainter(
-              candles: candles,
-              markIndex: markIndex,
-              markLabel: markLabel,
-              level: level,
-              levelLabel: levelLabel,
-              pickedIndex: pickedIndex,
-              answerIndex: answerIndex,
-              up: colors.marketUp,
-              down: colors.marketDown,
-              brand: colors.brandBright,
-              brandSoft: colors.brandSoft,
-              wrong: colors.feedbackWrong,
-              correctFill: colors.feedbackCorrectOverlay,
-              wrongFill: colors.feedbackWrongOverlay,
-              markFill: colors.brandOverlaySoft,
-              labelStyle: context.rlText.micro.copyWith(
-                color: colors.brandSoft,
-                fontWeight: FontWeight.w700,
+          child: RepaintBoundary(
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(
+                begin: RLMotion.reduced(context) ? 1.0 : 0.0,
+                end: 1,
+              ),
+              duration: context.rlMotion.chart,
+              builder: (context, progress, _) => RlShakeBuilder(
+                wrong: pickedIndex != null && pickedIndex != answerIndex,
+                builder: (dx) => CustomPaint(
+                  size: Size(width, height),
+                  painter: _StripPainter(
+                    draw: answerIndex != null || RLMotion.reduced(context)
+                        ? 1
+                        : progress,
+                    shake: dx,
+                    candles: candles,
+                    markIndex: markIndex,
+                    markLabel: markLabel,
+                    level: level,
+                    levelLabel: levelLabel,
+                    pickedIndex: pickedIndex,
+                    answerIndex: answerIndex,
+                    up: colors.marketUp,
+                    down: colors.marketDown,
+                    brand: colors.brandBright,
+                    brandSoft: colors.brandSoft,
+                    wrong: colors.feedbackWrong,
+                    correctFill: colors.feedbackCorrectOverlay,
+                    wrongFill: colors.feedbackWrongOverlay,
+                    markFill: colors.brandOverlaySoft,
+                    labelStyle: context.rlText.micro.copyWith(
+                      color: colors.brandSoft,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -82,6 +101,8 @@ class RlStripChart extends StatelessWidget {
 
 class _StripPainter extends CustomPainter {
   const new({
+    required this.draw,
+    required this.shake,
     required this.candles,
     required this.markIndex,
     required this.markLabel,
@@ -107,6 +128,8 @@ class _StripPainter extends CustomPainter {
   final String? levelLabel;
   final int? pickedIndex;
   final int? answerIndex;
+  final double draw;
+  final double shake;
   final Color up;
   final Color down;
   final Color brand;
@@ -148,6 +171,13 @@ class _StripPainter extends CustomPainter {
     }
 
     for (var i = 0; i < candles.length; i++) {
+      final opacity = RLMotion.barProgress(
+        draw,
+        i,
+        candles.length,
+        RLChartDims.stripLead,
+      );
+      if (opacity == 0) continue;
       final candle = candles[i];
       final cx = RLLessonDims.stripPad + i * slot + slot / 2;
       final marked = markIndex == i;
@@ -155,29 +185,41 @@ class _StripPainter extends CustomPainter {
       final isPick = pickedIndex == i && !isAnswer;
       if (marked || isAnswer || isPick) {
         final rect = RRect.fromRectAndRadius(
-          Rect.fromLTWH(cx - slot / 2, 2, slot, size.height - 4),
+          Rect.fromLTWH(
+            cx - slot / 2 + (isPick ? shake : 0),
+            2,
+            slot,
+            size.height - 4,
+          ),
           const Radius.circular(4),
         );
-        canvas
-          ..drawRRect(
-            rect,
-            Paint()
-              ..color = isPick
-                  ? wrongFill
-                  : isAnswer
-                  ? correctFill
-                  : markFill,
+        final fill = isPick
+            ? wrongFill
+            : isAnswer
+            ? correctFill
+            : markFill;
+        canvas.drawRRect(
+          rect,
+          Paint()..color = fill.withValues(alpha: fill.a * opacity),
+        );
+        final border = Paint()
+          ..color = (isPick ? wrong : brand).withValues(
+            alpha: opacity * (marked ? 0.5 : 1),
           )
-          ..drawRRect(
-            rect,
-            Paint()
-              ..color = isPick ? wrong : brand
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = isAnswer || isPick ? 1.5 : 1,
-          );
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = isAnswer || isPick ? 1.5 : 1;
+        if (marked && !isAnswer && !isPick) {
+          for (final metric in (Path()..addRRect(rect)).computeMetrics()) {
+            for (var d = 0.0; d < metric.length; d += 6) {
+              canvas.drawPath(metric.extractPath(d, d + 3), border);
+            }
+          }
+        } else {
+          canvas.drawRRect(rect, border);
+        }
       }
       final bullish = candle.close >= candle.open;
-      final color = bullish ? up : down;
+      final color = (bullish ? up : down).withValues(alpha: opacity);
       final bodyTop = yOf(math.max(candle.open, candle.close));
       final bodyBot = yOf(math.min(candle.open, candle.close));
       canvas
@@ -202,7 +244,12 @@ class _StripPainter extends CustomPainter {
         );
       if (marked && markLabel != null && markLabel!.isNotEmpty) {
         final painter = TextPainter(
-          text: TextSpan(text: markLabel, style: labelStyle),
+          text: TextSpan(
+            text: markLabel,
+            style: labelStyle.copyWith(
+              color: brandSoft.withValues(alpha: opacity),
+            ),
+          ),
           textDirection: TextDirection.ltr,
         )..layout();
         painter.paint(
@@ -238,7 +285,9 @@ class _StripPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StripPainter oldDelegate) {
-    return oldDelegate.candles != candles ||
+    return oldDelegate.draw != draw ||
+        oldDelegate.shake != shake ||
+        oldDelegate.candles != candles ||
         oldDelegate.pickedIndex != pickedIndex ||
         oldDelegate.answerIndex != answerIndex ||
         oldDelegate.markIndex != markIndex;

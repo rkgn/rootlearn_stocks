@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-
 import 'package:rootlearn_stocks/charts/rl_strip_chart.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 import 'package:rootlearn_stocks/features/lesson/domain/m3_series.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class ContextCard extends StatefulWidget {
   const new({super.key});
@@ -54,7 +55,11 @@ class _ContextCardState extends State<ContextCard> {
                     _selected = i;
                     _showAfter = false;
                   }),
-                  child: DecoratedBox(
+                  child: AnimatedContainer(
+                    duration: RLMotion.respectMotion(
+                      context,
+                      context.rlMotion.standard,
+                    ),
                     decoration: BoxDecoration(
                       color: _selected == i
                           ? colors.brandOverlaySoft
@@ -95,6 +100,7 @@ class _ContextCardState extends State<ContextCard> {
             border: Border.all(color: colors.borderSubtle),
           ),
           child: RlStripChart(
+            key: ValueKey((item.$1, _showAfter)),
             candles: shown,
             markIndex: strip.markIndex,
             markLabel: strip.markLabel,
@@ -131,9 +137,18 @@ class _ContextCardState extends State<ContextCard> {
           ),
         ),
         SizedBox(height: context.rlSpacing.sm),
-        Text(
-          item.$3,
-          style: context.rlText.bodySm.copyWith(color: colors.textSecondary),
+        RlEnter(
+          key: ValueKey((item.$1, _showAfter)),
+          child: Text(
+            _showAfter
+                ? item.$3
+                : switch (item.$1) {
+                    'support' => 'A Hammer has formed near support after a decline. Will the next candles confirm a reversal?',
+                    'middle' => 'The same Hammer appears in the middle of a range. How much does its location tell you?',
+                    _ => 'A Shooting Star has formed near resistance. What would confirm a reversal?',
+                  },
+            style: context.rlText.bodySm.copyWith(color: colors.textSecondary),
+          ),
         ),
       ],
     );

@@ -55,15 +55,6 @@ class _RlOptionTileState extends State<RlOptionTile>
     super.dispose();
   }
 
-  double _shakeOffset(double t) {
-    if (t <= 0 || t >= 1) return 0;
-    if (t < 0.2) return -4 * (t / 0.2);
-    if (t < 0.4) return -4 + 8 * ((t - 0.2) / 0.2);
-    if (t < 0.6) return 4 - 7 * ((t - 0.4) / 0.2);
-    if (t < 0.8) return -3 + 5 * ((t - 0.6) / 0.2);
-    return 2 - 2 * ((t - 0.8) / 0.2);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = context.rlColors;
@@ -90,7 +81,7 @@ class _RlOptionTileState extends State<RlOptionTile>
         builder: (context, child) {
           final dx = RLMotion.reduced(context)
               ? 0.0
-              : _shakeOffset(_shake.value);
+              : context.rlMotion.shakeOffset(_shake.value);
           return Transform.translate(offset: Offset(dx, 0), child: child);
         },
         child: Opacity(

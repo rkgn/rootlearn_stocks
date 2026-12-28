@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_radii.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 import 'package:rootlearn_stocks/drills/mini_candle.dart';
 import 'package:rootlearn_stocks/features/lesson/domain/session_path.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class MomentumCard extends StatefulWidget {
   const new({super.key});
@@ -61,7 +62,11 @@ class _MomentumCardState extends State<MomentumCard> {
                   Expanded(
                     child: GestureDetector(
                       onTap: () => setState(() => _selected = i),
-                      child: DecoratedBox(
+                      child: AnimatedContainer(
+                        duration: RLMotion.respectMotion(
+                          context,
+                          context.rlMotion.standard,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
                             context.rlRadii.lg,
@@ -108,43 +113,57 @@ class _MomentumCardState extends State<MomentumCard> {
             ),
           ),
         ),
-        SizedBox(height: context.rlSpacing.sm),
-        Row(
-          children: [
-            Text(
-              kindName(item.$1),
-              style: context.rlText.titleSm.copyWith(color: colors.brandSoft),
-            ),
-            SizedBox(width: context.rlSpacing.sm),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(context.rlRadii.sm),
-                border: Border.all(color: colors.borderStrong),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.rlSpacing.xs,
-                  vertical: context.rlSpacing.xxs,
-                ),
-                child: Text(
-                  item.$2.toUpperCase(),
-                  style: context.rlText.badge.copyWith(
-                    color: colors.textSecondary,
+        RlEnter(
+          key: ValueKey(_selected),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: context.rlSpacing.sm),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      kindName(item.$1),
+                      style: context.rlText.titleSm.copyWith(
+                        color: colors.brandSoft,
+                      ),
+                    ),
                   ),
+                  SizedBox(width: context.rlSpacing.sm),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(context.rlRadii.sm),
+                      border: Border.all(color: colors.borderStrong),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.rlSpacing.xs,
+                        vertical: context.rlSpacing.xxs,
+                      ),
+                      child: Text(
+                        item.$2.toUpperCase(),
+                        style: context.rlText.badge.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: context.rlSpacing.xs),
+              Text(
+                item.$3,
+                style: context.rlText.bodySm.copyWith(
+                  color: colors.textSecondary,
                 ),
               ),
-            ),
-          ],
-        ),
-        SizedBox(height: context.rlSpacing.xs),
-        Text(
-          item.$3,
-          style: context.rlText.bodySm.copyWith(color: colors.textSecondary),
-        ),
-        SizedBox(height: context.rlSpacing.xs),
-        Text(
-          'Tap each candle to compare.',
-          style: context.rlText.caption.copyWith(color: colors.textMuted),
+              SizedBox(height: context.rlSpacing.xs),
+              Text(
+                'Tap each candle to compare.',
+                style: context.rlText.caption.copyWith(color: colors.textMuted),
+              ),
+            ],
+          ),
         ),
       ],
     );

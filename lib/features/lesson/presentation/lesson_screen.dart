@@ -7,10 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_engine/learning_engine.dart';
 
 import 'package:rootlearn_stocks/app/providers.dart';
+import 'package:rootlearn_stocks/charts/candle_replay.dart';
 import 'package:rootlearn_stocks/charts/rl_strip_chart.dart';
 import 'package:rootlearn_stocks/core/analytics/analytics_events.dart';
 import 'package:rootlearn_stocks/core/router/app_routes.dart';
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 import 'package:rootlearn_stocks/drills/drills.dart';
 import 'package:rootlearn_stocks/features/lesson/application/progress_providers.dart';
@@ -31,6 +33,7 @@ import 'package:rootlearn_stocks/features/lesson/presentation/tap_parts_card.dar
 import 'package:rootlearn_stocks/ui/rl_buttons.dart';
 import 'package:rootlearn_stocks/ui/rl_feedback_banner.dart';
 import 'package:rootlearn_stocks/ui/rl_icon.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 import 'package:rootlearn_stocks/ui/rl_option_tile.dart';
 import 'package:rootlearn_stocks/ui/rl_top_bar.dart';
 
@@ -45,7 +48,7 @@ class LessonScreen extends ConsumerStatefulWidget {
 }
 
 class _LessonScreenState extends ConsumerState<LessonScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, CandleReplay<LessonScreen> {
   static const _grader = DrillGrader();
   static const _catalog = LessonCatalog();
 
@@ -57,6 +60,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
   String? _pick;
   var _builderIndex = 0;
   final Map<String, String> _answers = <String, String>{};
+  final Map<String, String> _predictions = {};
   DateTime? _startedAt;
   DateTime? _drillShownAt;
   var _finished = false;
@@ -125,7 +129,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
           _answers
             ..clear()
             ..addAll(saved.answers);
+          _predictions.addAll(saved.predictions);
           _pick = saved.pendingPick;
+          final drill = _currentDrill(lesson);
+          if (drill != null &&
+              drill.type == 'PREDICT_REPLAY' &&
+              _pick != null) {
+            _predictions[drill.id] = _pick!;
+          }
           _builderIndex = saved.builderIndex;
         }
       });
@@ -162,6 +173,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
       lessonId: lesson.id,
       stepIndex: _step,
       answers: Map<String, String>.from(_answers),
+      predictions: Map.of(_predictions),
       pendingPick: _pick,
       builderIndex: _builderIndex,
     );
@@ -215,8 +227,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
       case 'PREDICT_REPLAY':
         return _grader.gradePredict(
           picked: pick,
-          entry: drill.candle?.close ?? 0,
-          exit: drill.candles.isEmpty ? 0 : drill.candles.last.close,
+          entry: drill.candles.first.close,
+          exit: drill.candles.last.close,
         );
       case 'CONCEPT_SORT':
         return _grader.gradeSort(
@@ -277,10 +289,16 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
     final shown = _drillShownAt ?? now;
     setState(() {
       _pick = pick;
+      if (drill.type == 'PREDICT_REPLAY') {
+        _predictions[drill.id] = pick;
+        startReplay(drill.candles.length - 1);
+      }
       _answers[drill.id] = grade.correct ? 'correct' : 'wrong';
     });
-    final attempts = await _store.attemptCount(drill.id);
-    await _store.recordAttempt(
+    final store = _store;
+    final analytics = ref.read(analyticsPipelineProvider);
+    final attempts = await store.attemptCount(drill.id);
+    await store.recordAttempt(
       drillId: drill.id,
       drillType: drill.type,
       moduleId: lesson.moduleId,
@@ -288,22 +306,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
       durationMs: now.difference(shown).inMilliseconds,
       attemptedAt: now,
     );
-    await ref
-        .read(analyticsPipelineProvider)
-        .log(
-          AnalyticsEvent(AnalyticsEvents.drillAnswered, <String, Object?>{
-            'drill_type': drill.type,
-            'module_id': lesson.moduleId,
-            'source': 'lesson',
-            'correct': grade.correct,
-            'attempt_no': attempts + 1,
-            'duration_ms': now.difference(shown).inMilliseconds,
-          }),
-        );
-    await _persist();
+    await analytics.log(
+      AnalyticsEvent(AnalyticsEvents.drillAnswered, <String, Object?>{
+        'drill_type': drill.type,
+        'module_id': lesson.moduleId,
+        'source': 'lesson',
+        'correct': grade.correct,
+        'attempt_no': attempts + 1,
+        'duration_ms': now.difference(shown).inMilliseconds,
+      }),
+    );
+    if (mounted) await _persist();
   }
 
   Future<void> _next() async {
+    if (replaying) return;
     final lesson = _lesson;
     if (lesson == null) return;
     if (_step + 1 >= lesson.stepCount) {
@@ -312,7 +329,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
     }
     setState(() {
       _step += 1;
-      _pick = null;
+      final drill = _currentDrill(lesson);
+      _pick = drill == null ? null : _predictions[drill.id];
       _resumed = false;
       _drillShownAt = ref.read(clockProvider).now();
     });
@@ -320,7 +338,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
   }
 
   Future<void> _back() async {
-    if (_step == 0) return;
+    if (_step == 0 || replaying) return;
     setState(() {
       _step -= 1;
       final drill = _lesson == null ? null : _currentDrill(_lesson!);
@@ -335,10 +353,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
     if (drill.type == 'TAP_PART') {
       return result == 'correct' ? drill.target : _wrongPart(drill.target);
     }
+    if (drill.type == 'PREDICT_REPLAY') return _predictions[drill.id];
     if (drill.type == 'CONCEPT_SORT' ||
         drill.type == 'CHARGES_CALCULATOR' ||
-        drill.type == 'CORPORATE_ACTION_SIM' ||
-        drill.type == 'PREDICT_REPLAY') {
+        drill.type == 'CORPORATE_ACTION_SIM') {
       return result;
     }
     if (result == 'correct') return '${drill.correctIndex ?? 0}';
@@ -512,8 +530,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
     final isCard = _step < lesson.cards.length;
     final card = isCard ? lesson.cards[_step] : null;
     final drill = isCard ? null : lesson.drills[_step - lesson.cards.length];
-    final answered = _pick != null;
-    final grade = drill != null && _pick != null ? _grade(drill, _pick!) : null;
+    final answered = _pick != null && !replaying;
+    final grade = drill != null && answered ? _grade(drill, _pick!) : null;
     final total = lesson.stepCount;
 
     return Scaffold(
@@ -533,93 +551,99 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(
-                  context.rlSpacing.xl,
-                  context.rlSpacing.xs,
-                  context.rlSpacing.xl,
-                  context.rlSpacing.sm,
-                ),
-                children: [
-                  if (_resumed) ...[
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.brandOverlaySubtle,
-                        borderRadius: BorderRadius.circular(context.rlRadii.lg),
-                        border: Border.all(color: colors.brandBorder),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: context.rlSpacing.md,
-                          vertical: context.rlSpacing.sm,
+              child: RlEnter(
+                key: ValueKey(_step),
+                duration: RLMotion.paneEnter,
+                child: ListView(
+                  padding: EdgeInsets.fromLTRB(
+                    context.rlSpacing.xl,
+                    context.rlSpacing.xs,
+                    context.rlSpacing.xl,
+                    context.rlSpacing.sm,
+                  ),
+                  children: [
+                    if (_resumed) ...[
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: colors.brandOverlaySubtle,
+                          borderRadius: BorderRadius.circular(
+                            context.rlRadii.lg,
+                          ),
+                          border: Border.all(color: colors.brandBorder),
                         ),
-                        child: Text(
-                          'Resumed where you left off',
-                          style: context.rlText.label.copyWith(
-                            color: colors.brandSoft,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: context.rlSpacing.md,
+                            vertical: context.rlSpacing.sm,
+                          ),
+                          child: Text(
+                            'Resumed where you left off',
+                            style: context.rlText.label.copyWith(
+                              color: colors.brandSoft,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(height: context.rlSpacing.md),
-                  ],
-                  if (card != null) ...[
-                    Text(
-                      card.kicker,
-                      style: context.rlText.overline.copyWith(
-                        color: colors.brandSoft,
+                      SizedBox(height: context.rlSpacing.md),
+                    ],
+                    if (card != null) ...[
+                      Text(
+                        card.kicker,
+                        style: context.rlText.overline.copyWith(
+                          color: colors.brandSoft,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: context.rlSpacing.xs),
-                    Text(card.title, style: context.rlText.titleLg),
-                    SizedBox(height: context.rlSpacing.md),
-                    if (card.kind == 'sessionBuilder')
-                      SessionBuilderCard(
-                        seed: card.seed ?? 5150,
-                        initialIndex: _builderIndex,
-                        onIndexChanged: (index) {
-                          _builderIndex = index;
-                          unawaited(_persist());
-                        },
+                      SizedBox(height: context.rlSpacing.xs),
+                      Text(card.title, style: context.rlText.titleLg),
+                      SizedBox(height: context.rlSpacing.md),
+                      if (card.kind == 'sessionBuilder')
+                        SessionBuilderCard(
+                          seed: card.seed ?? 5150,
+                          initialIndex: _builderIndex,
+                          onIndexChanged: (index) {
+                            _builderIndex = index;
+                            unawaited(_persist());
+                          },
+                        ),
+                      if (card.kind == 'tapParts')
+                        TapPartsCard(
+                          candle:
+                              card.candle ??
+                              const DrillCandle(
+                                open: 102,
+                                high: 114,
+                                low: 94,
+                                close: 109,
+                              ),
+                        ),
+                      if (card.kind == 'momentum') const MomentumCard(),
+                      if (card.kind == 'reversal') const ReversalCard(),
+                      if (card.kind == 'context') const ContextCard(),
+                      if (card.kind == 'concept') ConceptCard(card: card),
+                      if (card.kind == 'orderFlow') OrderFlowCard(card: card),
+                    ],
+                    if (drill != null) ...[
+                      Text(
+                        'DRILL ${_step - lesson.cards.length + 1} OF ${lesson.drills.length}',
+                        style: context.rlText.overline.copyWith(
+                          color: colors.brandSoft,
+                        ),
                       ),
-                    if (card.kind == 'tapParts')
-                      TapPartsCard(
-                        candle:
-                            card.candle ??
-                            const DrillCandle(
-                              open: 102,
-                              high: 114,
-                              low: 94,
-                              close: 109,
-                            ),
-                      ),
-                    if (card.kind == 'momentum') const MomentumCard(),
-                    if (card.kind == 'reversal') const ReversalCard(),
-                    if (card.kind == 'context') const ContextCard(),
-                    if (card.kind == 'concept') ConceptCard(card: card),
-                    if (card.kind == 'orderFlow') OrderFlowCard(card: card),
-                  ],
-                  if (drill != null) ...[
-                    Text(
-                      'DRILL ${_step - lesson.cards.length + 1} OF ${lesson.drills.length}',
-                      style: context.rlText.overline.copyWith(
-                        color: colors.brandSoft,
-                      ),
-                    ),
-                    SizedBox(height: context.rlSpacing.xs),
-                    Text(drill.prompt, style: context.rlText.title),
-                    SizedBox(height: context.rlSpacing.md),
-                    _drillBody(drill),
-                    if (grade != null) ...[
-                      SizedBox(height: context.rlSpacing.sm),
-                      RlFeedbackBanner(
-                        correct: grade.correct,
-                        why: drill.why,
-                        answerLabel: grade.answerLabel,
-                      ),
+                      SizedBox(height: context.rlSpacing.xs),
+                      Text(drill.prompt, style: context.rlText.title),
+                      SizedBox(height: context.rlSpacing.md),
+                      _drillBody(drill),
+                      if (grade != null) ...[
+                        SizedBox(height: context.rlSpacing.sm),
+                        RlFeedbackBanner(
+                          correct: grade.correct,
+                          why: drill.why,
+                          answerLabel: grade.answerLabel,
+                        ),
+                      ],
                     ],
                   ],
-                ],
+                ),
               ),
             ),
             Padding(
@@ -634,7 +658,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                   if (_step > 0) ...[
                     SizedBox(
                       width: RLLessonDims.backButtonWidth,
-                      child: RlSecondaryButton(label: 'Back', onPressed: _back),
+                      child: RlSecondaryButton(
+                        label: 'Back',
+                        onPressed: replaying ? null : _back,
+                      ),
                     ),
                     SizedBox(width: context.rlSpacing.sm),
                   ],
@@ -644,6 +671,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                           ? (_step + 1 == lesson.cards.length
                                 ? 'Start drills'
                                 : 'Next')
+                          : replaying
+                          ? 'Replaying…'
                           : (!answered
                                 ? 'Answer to continue'
                                 : _step + 1 >= total
@@ -734,6 +763,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
       case 'PREDICT_REPLAY':
         return PredictReplayDrill(
           drill: drill,
+          revealed: replaying
+              ? revealed
+              : _pick == null
+              ? 0
+              : drill.candles.length - 1,
           picked: _pick,
           onPick: (value) => unawaited(_answer(value)),
         );

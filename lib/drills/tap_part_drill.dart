@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class TapPartDrill extends StatelessWidget {
   const new({
@@ -43,23 +44,27 @@ class TapPartDrill extends StatelessWidget {
             final bodyBot = yOf(up ? candle.open : candle.close);
             return Stack(
               children: [
-                CustomPaint(
-                  painter: _TapPartPainter(
-                    candle: candle,
-                    target: target,
-                    picked: picked,
-                    down: colors.marketDown,
-                    up: colors.marketUp,
-                    textMuted: colors.textMuted,
-                    brandSoft: colors.brandSoft,
-                    brandBright: colors.brandBright,
-                    wrong: colors.feedbackWrong,
-                    labelStyle: context.rlText.micro.copyWith(
-                      fontFamily: 'JetBrains Mono',
-                      color: colors.textMuted,
+                RlShakeBuilder(
+                  wrong: answered && picked != target,
+                  builder: (dx) => CustomPaint(
+                    painter: _TapPartPainter(
+                      shake: dx,
+                      candle: candle,
+                      target: target,
+                      picked: picked,
+                      down: colors.marketDown,
+                      up: colors.marketUp,
+                      textMuted: colors.textMuted,
+                      brandSoft: colors.brandSoft,
+                      brandBright: colors.brandBright,
+                      wrong: colors.feedbackWrong,
+                      labelStyle: context.rlText.micro.copyWith(
+                        fontFamily: 'JetBrains Mono',
+                        color: colors.textMuted,
+                      ),
                     ),
+                    size: Size(constraints.maxWidth, constraints.maxHeight),
                   ),
-                  size: Size(constraints.maxWidth, constraints.maxHeight),
                 ),
                 _zone(
                   key: const Key('drill-part-upper'),
@@ -123,6 +128,7 @@ class _TapPartPainter extends CustomPainter {
     required this.candle,
     required this.target,
     required this.picked,
+    required this.shake,
     required this.down,
     required this.up,
     required this.textMuted,
@@ -135,6 +141,7 @@ class _TapPartPainter extends CustomPainter {
   final DrillCandle candle;
   final String target;
   final String? picked;
+  final double shake;
   final Color down;
   final Color up;
   final Color textMuted;
@@ -189,6 +196,9 @@ class _TapPartPainter extends CustomPainter {
         glow: brandBright,
       );
       if (picked != target) {
+        canvas
+          ..save()
+          ..translate(shake, 0);
         _highlight(
           canvas,
           part: picked!,
@@ -201,6 +211,7 @@ class _TapPartPainter extends CustomPainter {
           color: wrong,
           glow: wrong,
         );
+        canvas.restore();
       }
     }
 
@@ -265,7 +276,8 @@ class _TapPartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TapPartPainter oldDelegate) {
-    return oldDelegate.picked != picked ||
+    return oldDelegate.shake != shake ||
+        oldDelegate.picked != picked ||
         oldDelegate.target != target ||
         oldDelegate.candle != candle;
   }

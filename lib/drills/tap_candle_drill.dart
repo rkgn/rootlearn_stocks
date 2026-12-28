@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_radii.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 import 'package:rootlearn_stocks/drills/mini_candle.dart';
 import 'package:rootlearn_stocks/features/lesson/domain/session_path.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class TapCandleDrill extends StatelessWidget {
   const new({
@@ -37,13 +38,15 @@ class TapCandleDrill extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (var i = 0; i < options.length; i++)
-              _CandleChoice(
-                kind: options[i],
-                index: i,
-                answered: answered,
-                correct: answered && i == correctIndex,
-                wrong: answered && pickedIndex == i && i != correctIndex,
-                onPick: () => onPick(i),
+              Flexible(
+                child: _CandleChoice(
+                  kind: options[i],
+                  index: i,
+                  answered: answered,
+                  correct: answered && i == correctIndex,
+                  wrong: answered && pickedIndex == i && i != correctIndex,
+                  onPick: () => onPick(i),
+                ),
               ),
           ],
         ),
@@ -74,52 +77,63 @@ class _CandleChoice extends StatelessWidget {
     final candle = kindCandle(kind);
     return GestureDetector(
       onTap: answered ? null : onPick,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: correct
-              ? context.rlColors.feedbackCorrectOverlay
-              : wrong
-              ? context.rlColors.feedbackWrongOverlay
-              : null,
-          borderRadius: BorderRadius.circular(context.rlRadii.xl),
-          border: Border.all(
-            color: correct
-                ? context.rlColors.brandBright
-                : wrong
-                ? context.rlColors.feedbackWrong
-                : context.rlColors.borderSubtle.withValues(alpha: 0),
-            width: RLBorders.emphasis,
-          ),
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.rlSpacing.sm,
-            vertical: context.rlSpacing.xs,
-          ),
-          child: Column(
-            children: [
-              MiniCandle(
-                open: candle.open,
-                high: candle.high,
-                low: candle.low,
-                close: candle.close,
+      child: RlShakeBuilder(
+        wrong: wrong,
+        builder: (dx) => Transform.translate(
+          offset: Offset(dx, 0),
+          child: AnimatedContainer(
+            duration: RLMotion.respectMotion(
+              context,
+              context.rlMotion.standard,
+            ),
+            decoration: BoxDecoration(
+              color: correct
+                  ? context.rlColors.feedbackCorrectOverlay
+                  : wrong
+                  ? context.rlColors.feedbackWrongOverlay
+                  : null,
+              borderRadius: BorderRadius.circular(context.rlRadii.xl),
+              border: Border.all(
+                color: correct
+                    ? context.rlColors.brandBright
+                    : wrong
+                    ? context.rlColors.feedbackWrong
+                    : context.rlColors.borderSubtle.withValues(alpha: 0),
+                width: RLBorders.emphasis,
               ),
-              Text(
-                '${String.fromCharCode(65 + index)}${correct ? ' ✓' : ''}',
-                style: context.rlText.micro.copyWith(
-                  color: correct
-                      ? context.rlColors.brandSoft
-                      : context.rlColors.textMuted,
-                ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.rlSpacing.sm,
+                vertical: context.rlSpacing.xs,
               ),
-              if (answered)
-                Text(
-                  kindName(kind),
-                  style: context.rlText.micro.copyWith(
-                    color: context.rlColors.textSecondary,
+              child: Column(
+                children: [
+                  MiniCandle(
+                    open: candle.open,
+                    high: candle.high,
+                    low: candle.low,
+                    close: candle.close,
                   ),
-                ),
-            ],
+                  Text(
+                    '${String.fromCharCode(65 + index)}${correct ? ' ✓' : ''}',
+                    style: context.rlText.micro.copyWith(
+                      color: correct
+                          ? context.rlColors.brandSoft
+                          : context.rlColors.textMuted,
+                    ),
+                  ),
+                  if (answered)
+                    Text(
+                      kindName(kind),
+                      textAlign: TextAlign.center,
+                      style: context.rlText.micro.copyWith(
+                        color: context.rlColors.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

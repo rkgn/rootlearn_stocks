@@ -46,6 +46,7 @@ class _SessionBuilderCardState extends State<SessionBuilderCard> {
                 (RLLessonDims.sessionPathWidth - RLLessonDims.sessionPathInset))
             .clamp(0.0, 1.0);
     final next = (fraction * (_path.length - 1)).round();
+    if (_played && next == _index) return;
     setState(() {
       _index = next;
       _played = true;
@@ -433,7 +434,7 @@ class _SessionPainter extends CustomPainter {
       )
       ..drawLine(
         Offset(RLLessonDims.sessionCandleX + 16, yOf(close)),
-        Offset(RLLessonDims.sessionCandleX + 30, yOf(close)),
+        Offset(RLLessonDims.sessionCandleX + 22, yOf(close)),
         Paint()
           ..color = brandSoft
           ..strokeWidth = 0.8,
@@ -455,7 +456,7 @@ class _SessionPainter extends CustomPainter {
       canvas,
       'C ${close.toStringAsFixed(1)}',
       Offset(
-        RLLessonDims.sessionCandleX + 32,
+        RLLessonDims.sessionCandleX + 24,
         yOf(close) + 3 + cShift - baseline,
       ),
       monoStyle.copyWith(color: brandSoft),

@@ -32,6 +32,7 @@ class RlCandleChart extends StatefulWidget {
     this.levels = const <RlChartLevel>[],
     this.showLast = false,
     this.revealCount,
+    this.replayHistory,
     this.highlightFrom,
     this.height = RLChartDims.prototypeChartHeight,
     this.panZoom = false,
@@ -56,6 +57,7 @@ class RlCandleChart extends StatefulWidget {
   final List<RlChartLevel> levels;
   final bool showLast;
   final int? revealCount;
+  final int? replayHistory;
   final int? highlightFrom;
   final double height;
   final bool panZoom;
@@ -108,6 +110,11 @@ class _RlCandleChartState extends State<RlCandleChart>
       } else {
         _draw.forward(from: 0);
       }
+    }
+    // A quick prediction must not race the chart's initial draw-in.
+    if (widget.revealCount != oldWidget.revealCount &&
+        widget.revealCount != null) {
+      _draw.value = 1;
     }
     if (oldWidget.morphToken != widget.morphToken &&
         widget.previousCandles != null) {
@@ -206,10 +213,10 @@ class _RlCandleChartState extends State<RlCandleChart>
                 painter: _CandlePainter(
                   candles: visible,
                   previous: widget.previousCandles,
-                  draw: Curves.easeOutCubic.transform(_draw.value),
+                  draw: _draw.value,
                   morph: widget.previousCandles == null
                       ? 1
-                      : Curves.easeOutCubic.transform(_morph.value),
+                      : RLMotion.easeBar(_morph.value),
                   theme: chart,
                   badgeFill: colors.brand,
                   badgeText: colors.textOnBrand,
@@ -222,6 +229,7 @@ class _RlCandleChartState extends State<RlCandleChart>
                   levels: widget.levels,
                   showLast: widget.showLast,
                   revealCount: widget.revealCount,
+                  replayHistory: widget.replayHistory,
                   highlightFrom: widget.highlightFrom,
                   handlePrice: widget.handlePrice,
                   handleLabel: widget.handleLabel,
@@ -325,6 +333,7 @@ class _CandlePainter extends CustomPainter {
     required this.levels,
     required this.showLast,
     required this.revealCount,
+    required this.replayHistory,
     required this.highlightFrom,
     required this.handlePrice,
     required this.handleLabel,
@@ -351,6 +360,7 @@ class _CandlePainter extends CustomPainter {
   final List<RlChartLevel> levels;
   final bool showLast;
   final int? revealCount;
+  final int? replayHistory;
   final int? highlightFrom;
   final double? handlePrice;
   final String handleLabel;
@@ -374,10 +384,25 @@ class _CandlePainter extends CustomPainter {
     var hi = -double.infinity;
     var lo = double.infinity;
     var vmax = 0.0;
-    for (final candle in shown) {
+    // A hidden outcome cannot set the price or volume scale. Keep symmetric
+    // headroom while reserving the horizontal slots of the unrevealed bars.
+    if (visibleCount == 0) return;
+    for (var i = 0; i < visibleCount; i++) {
+      final candle = shown[i];
       hi = math.max(hi, candle.high);
       lo = math.min(lo, candle.low);
       vmax = math.max(vmax, candle.volume);
+      if (i + 1 == replayHistory) {
+        // Reserve room in either direction at the decision close. An
+        // unusually large move can still expand the scale once revealed.
+        final radius =
+            (hi - lo) *
+            (i == 0
+                ? RLChartDims.singleBarReplayRadius
+                : RLChartDims.replayRadius);
+        hi = math.max(hi, candle.close + radius);
+        lo = math.min(lo, candle.close - radius);
+      }
     }
     for (final level in levels) {
       hi = math.max(hi, level.price);
@@ -464,11 +489,12 @@ class _CandlePainter extends CustomPainter {
 
     for (var i = 0; i < visibleCount; i++) {
       final candle = shown[i];
-      final t = (draw * (shown.length + RLChartDims.revealLead) - i).clamp(
-        0.0,
-        1.0,
+      final eased = RLMotion.barProgress(
+        draw,
+        i,
+        shown.length,
+        RLChartDims.revealLead,
       );
-      final eased = Curves.easeOutCubic.transform(t);
       if (eased <= 0) continue;
       final cx = i * slot + slot / 2;
       final up = candle.close >= candle.open;
@@ -538,7 +564,7 @@ class _CandlePainter extends CustomPainter {
             ),
             const Radius.circular(1),
           ),
-          Paint()..color = volumeColor.withValues(alpha: eased),
+          Paint()..color = volumeColor.withValues(alpha: volumeColor.a * eased),
         );
       }
     }
@@ -932,6 +958,11 @@ class _CandlePainter extends CustomPainter {
         oldDelegate.morph != morph ||
         oldDelegate.candles != candles ||
         oldDelegate.revealCount != revealCount ||
+        oldDelegate.replayHistory != replayHistory ||
+        oldDelegate.levels != levels ||
+        oldDelegate.showVolume != showVolume ||
+        oldDelegate.showLast != showLast ||
+        oldDelegate.highlightFrom != highlightFrom ||
         oldDelegate.handlePrice != handlePrice ||
         oldDelegate.handleLabel != handleLabel ||
         oldDelegate.rangePad != rangePad ||

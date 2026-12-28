@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class TapPartsCard extends StatefulWidget {
   const new({required this.candle, super.key});
@@ -131,31 +132,34 @@ class _TapPartsCardState extends State<TapPartsCard> {
           constraints: const BoxConstraints(
             minHeight: RLLessonDims.copyMinHeight,
           ),
-          child: info == null
-              ? Text(
-                  'Tap the body, the upper wick or the lower wick.',
-                  style: context.rlText.bodySm.copyWith(
-                    color: colors.textMuted,
+          child: RlEnter(
+            key: ValueKey(_part),
+            child: info == null
+                ? Text(
+                    'Tap the body, the upper wick or the lower wick.',
+                    style: context.rlText.bodySm.copyWith(
+                      color: colors.textMuted,
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        info.$1,
+                        style: context.rlText.titleSm.copyWith(
+                          color: colors.brandSoft,
+                        ),
+                      ),
+                      SizedBox(height: context.rlSpacing.xxs),
+                      Text(
+                        info.$2,
+                        style: context.rlText.bodySm.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      info.$1,
-                      style: context.rlText.titleSm.copyWith(
-                        color: colors.brandSoft,
-                      ),
-                    ),
-                    SizedBox(height: context.rlSpacing.xxs),
-                    Text(
-                      info.$2,
-                      style: context.rlText.bodySm.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
+          ),
         ),
       ],
     );

@@ -9,10 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_engine/learning_engine.dart';
 import 'package:rootlearn_stocks/app/app.dart';
 import 'package:rootlearn_stocks/app/providers.dart';
+import 'package:rootlearn_stocks/charts/charts.dart';
 import 'package:rootlearn_stocks/core/connectivity/connectivity_controller.dart';
 import 'package:rootlearn_stocks/core/connectivity/connectivity_service.dart';
 import 'package:rootlearn_stocks/core/persistence/app_database.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
+import 'package:rootlearn_stocks/features/lesson/data/lesson_store.dart';
 import 'package:rootlearn_stocks/features/lesson/presentation/lesson_screen.dart';
 import 'package:rootlearn_stocks/features/module/presentation/module_screen.dart';
 import 'package:rootlearn_stocks/ui/rl_lesson_row.dart';
@@ -276,6 +278,82 @@ void main() {
     expect(names, contains('onboarding_completed'));
     expect(find.text('All chapters'), findsOneWidget);
   });
+
+  testWidgets(
+    'a prediction stays locked until replay finishes and survives reopening',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final store = LessonStore(db);
+      final lesson = _m1().lessons.first;
+      final drill = lesson.drills.last;
+      await store.saveSession(
+        snapshot: LessonSnapshot(
+          lessonId: lesson.id,
+          stepIndex: lesson.stepCount - 1,
+          answers: {lesson.drills[2].id: 'correct'},
+        ),
+        route: '/lesson/${lesson.id}',
+        startedAt: DateTime.utc(2026),
+      );
+      Future<void> openDrill() async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appConfigProvider.overrideWithValue(AppConfig.defaults()),
+              databaseProvider.overrideWithValue(db),
+            ],
+            child: MaterialApp(
+              theme: RLTheme.dark(),
+              home: LessonScreen(lessonId: lesson.id, initialLesson: lesson),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      int? visible() =>
+          tester.widget<RlCandleChart>(find.byType(RlCandleChart)).revealCount;
+      await openDrill();
+      expect(visible(), 1);
+      expect(find.text('₹418.00'), findsOneWidget);
+      expect(find.text('₹404.00'), findsNothing);
+      await tester.ensureVisible(find.text('Bearish'));
+      await tester.tap(find.text('Bearish'));
+      await tester.pump();
+      expect(find.text('Replaying…'), findsOneWidget);
+      expect(find.text('Bullish'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 320));
+      expect(visible(), 2);
+      expect(find.text('₹410.00'), findsOneWidget);
+      expect(find.text('Correct'), findsNothing);
+      expect(find.text('Finish lesson'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 320));
+      expect(visible(), 3);
+      expect(find.text('₹404.00'), findsOneWidget);
+      expect(find.text('Correct'), findsOneWidget);
+      expect(find.text('Finish lesson'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await openDrill();
+      expect(visible(), 3);
+      expect(find.text('Correct'), findsOneWidget);
+      await tester.tap(find.text('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('DRILL 3 OF 4'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await openDrill();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(visible(), 3);
+      expect(find.text('Correct'), findsOneWidget);
+      expect(await store.attemptCount(drill.id), 1);
+    },
+  );
 
   testWidgets('charges drill accepts the computed breakeven', (tester) async {
     tester.view.physicalSize = const Size(390, 844);

@@ -60,6 +60,22 @@ void main() {
     );
   });
 
+  test('only moves strictly inside one percent grade as Wait', () {
+    for (final (exit, answer) in [
+      (99.0, 'bearish'),
+      (99.01, 'wait'),
+      (100.0, 'wait'),
+      (100.99, 'wait'),
+      (101.0, 'bullish'),
+    ]) {
+      for (final pick in ['bullish', 'bearish', 'wait']) {
+        final grade = grader.gradePredict(picked: pick, entry: 100, exit: exit);
+        expect(grade.correct, pick == answer);
+        expect(grade.answerLabel.toLowerCase(), answer);
+      }
+    }
+  });
+
   test('lesson snapshot round-trips and clamps the restored step', () {
     const snapshot = LessonSnapshot(
       lessonId: 'm3-l1',

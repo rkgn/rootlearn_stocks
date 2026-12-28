@@ -4,22 +4,27 @@ class LessonSnapshot {
     required this.lessonId,
     required this.stepIndex,
     required this.answers,
+    this.predictions = const {},
     this.pendingPick,
     this.builderIndex = 0,
   });
 
   factory fromJson(Map<String, Object?> json) {
-    final rawAnswers = json['answers'];
-    final answers = <String, String>{};
-    if (rawAnswers is Map) {
-      rawAnswers.forEach((key, value) {
-        if (value is String) answers[key.toString()] = value;
-      });
+    Map<String, String> strings(Object? raw) {
+      final values = <String, String>{};
+      if (raw is Map) {
+        raw.forEach((key, value) {
+          if (value is String) values[key.toString()] = value;
+        });
+      }
+      return values;
     }
+
     return LessonSnapshot(
       lessonId: json['lessonId'] as String? ?? '',
       stepIndex: json['stepIndex'] as int? ?? 0,
-      answers: answers,
+      answers: strings(json['answers']),
+      predictions: strings(json['predictions']),
       pendingPick: json['pendingPick'] as String?,
       builderIndex: json['builderIndex'] as int? ?? 0,
     );
@@ -28,6 +33,8 @@ class LessonSnapshot {
   final String lessonId;
   final int stepIndex;
   final Map<String, String> answers;
+  // Scores alone cannot restore which of the two incorrect options was picked.
+  final Map<String, String> predictions;
   final String? pendingPick;
   final int builderIndex;
 
@@ -35,6 +42,7 @@ class LessonSnapshot {
     'lessonId': lessonId,
     'stepIndex': stepIndex,
     'answers': answers,
+    if (predictions.isNotEmpty) 'predictions': predictions,
     'pendingPick': pendingPick,
     'builderIndex': builderIndex,
   };

@@ -75,7 +75,7 @@
         {
           "id": "m1-l1-d4",
           "type": "PREDICT_REPLAY",
-          "prompt": "APEXIND (SIM) just reported weaker sales. Before the next session, what is the more likely direction if sellers outnumber buyers?",
+          "prompt": "APEXIND (SIM) reports weaker sales. If selling pressure continues, where might the price finish after two sessions?",
           "why": "A share price falls when more people want to sell than buy at the current price. This is a practice chart, not a forecast.",
           "candles": [
             {
@@ -479,8 +479,8 @@
         {
           "id": "m1-l5-d4",
           "type": "PREDICT_REPLAY",
-          "prompt": "The practice chart shows the Nifty-SIM basket drifting lower across three sessions. What is the basket doing?",
-          "why": "Lower closes across the sessions mean the basket moved down. This is not a trading signal.",
+          "prompt": "Several large stocks in Nifty-SIM are weakening. How might the index move over the next two sessions?",
+          "why": "The index closed lower in both sessions. Heavily weighted stocks can pull an index down even when some stocks rise.",
           "candles": [
             {
               "open": 22100,

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 
 class MiniCandle extends StatelessWidget {
@@ -29,7 +30,8 @@ class MiniCandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Opacity(
+    return AnimatedOpacity(
+      duration: RLMotion.respectMotion(context, context.rlMotion.standard),
       opacity: dim ? 0.45 : 1,
       child: CustomPaint(
         size: Size(width, height),

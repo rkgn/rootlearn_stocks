@@ -59,6 +59,27 @@ void main() {
     expect(parsed.pack!.mastery.last.strip, 'support');
   });
 
+  test('a replay requires a positive starting close and a later candle', () {
+    final json = contentMap(
+      jsonDecode(
+        asset('assets/content/packs/phase1_core/m01.json').readAsStringSync(),
+      ),
+    );
+    final lessons = json['lessons']! as List<Object?>;
+    final drills =
+        (lessons.first! as Map<String, Object?>)['drills']! as List<Object?>;
+    final replay = drills.last! as Map<String, Object?>;
+    final bars = replay['candles']! as List<Object?>;
+    expect(parseModulePack(json).issues, isEmpty);
+    replay['candles'] = [bars.first];
+    expect(parseModulePack(json).pack, isNull);
+    replay['candles'] = [
+      <String, int>{'open': 0, 'high': 0, 'low': 0, 'close': 0},
+      bars.last,
+    ];
+    expect(parseModulePack(json).pack, isNull);
+  });
+
   test('invalid drill content is rejected', () {
     final parsed = parseModulePack(<String, Object?>{
       'moduleId': 'M3',

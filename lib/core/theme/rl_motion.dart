@@ -56,6 +56,30 @@ class RLMotion extends ThemeExtension<RLMotion> {
 
   /// Prototype predict-replay step between revealed candles.
   static const Duration chartRevealToken = Duration(milliseconds: 320);
+  static const Duration detailEnter = Duration(milliseconds: 350);
+  static const Duration paneEnter = Duration(milliseconds: 450);
+  static const Duration replaySheet = Duration(milliseconds: 550);
+  static const Duration orderFlowStep = Duration(milliseconds: 900);
+
+  // The sweep is linear. Apply the prototype's cubic ease only to each bar.
+  static double easeBar(double t) => 1 - (1 - t) * (1 - t) * (1 - t);
+
+  static double barProgress(double t, int index, int count, int lead) =>
+      easeBar((t * (count + lead) - index).clamp(0.0, 1.0));
+
+  static double sheetOffset(double t) => t < 0.7
+      ? 1.05 - 1.07 * easeBar(t / 0.7)
+      : -0.02 * (1 - easeBar((t - 0.7) / 0.3));
+
+  double shakeOffset(double t) {
+    const stops = [0.0, -1.0, 1.0, -0.75, 0.5, 0.0];
+    if (t <= 0 || t >= 1) return 0;
+    final position = t * (stops.length - 1);
+    final i = position.floor();
+    return shakeAmplitude *
+        (stops[i] + (stops[i + 1] - stops[i]) * (position - i));
+  }
+
   static const Duration drawToken = Duration(milliseconds: 1400);
   static const Duration loopGlowToken = Duration(milliseconds: 2600);
   static const Duration loopPulseToken = Duration(milliseconds: 1600);

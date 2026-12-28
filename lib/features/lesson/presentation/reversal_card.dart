@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-
 import 'package:rootlearn_stocks/core/theme/rl_lesson_dims.dart';
+import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
 import 'package:rootlearn_stocks/drills/engulf_pair.dart';
 import 'package:rootlearn_stocks/drills/mini_candle.dart';
 import 'package:rootlearn_stocks/features/lesson/domain/session_path.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class ReversalCard extends StatefulWidget {
   const new({super.key});
@@ -59,7 +60,11 @@ class _ReversalCardState extends State<ReversalCard> {
                   Expanded(
                     child: GestureDetector(
                       onTap: () => setState(() => _selected = i),
-                      child: DecoratedBox(
+                      child: AnimatedContainer(
+                        duration: RLMotion.respectMotion(
+                          context,
+                          context.rlMotion.standard,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
                             context.rlRadii.lg,
@@ -110,47 +115,57 @@ class _ReversalCardState extends State<ReversalCard> {
             ),
           ),
         ),
-        SizedBox(height: context.rlSpacing.sm),
-        Text(
-          item.$2,
-          style: context.rlText.titleSm.copyWith(color: colors.brandSoft),
-        ),
-        SizedBox(height: context.rlSpacing.xxs),
-        Text(
-          item.$3,
-          style: context.rlText.bodySm.copyWith(color: colors.textSecondary),
-        ),
-        SizedBox(height: context.rlSpacing.sm),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.brandOverlaySubtle,
-            borderRadius: BorderRadius.circular(context.rlRadii.lg),
-            border: Border.all(color: colors.brandBorder),
-          ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.rlSpacing.md,
-              vertical: context.rlSpacing.sm,
-            ),
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Confirmation: ',
-                    style: context.rlText.bodySm.copyWith(
-                      color: colors.brandSoft,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  TextSpan(
-                    text: item.$4,
-                    style: context.rlText.bodySm.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                ],
+        RlEnter(
+          key: ValueKey(_selected),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: context.rlSpacing.sm),
+              Text(
+                item.$2,
+                style: context.rlText.titleSm.copyWith(color: colors.brandSoft),
               ),
-            ),
+              SizedBox(height: context.rlSpacing.xxs),
+              Text(
+                item.$3,
+                style: context.rlText.bodySm.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+              SizedBox(height: context.rlSpacing.sm),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.brandOverlaySubtle,
+                  borderRadius: BorderRadius.circular(context.rlRadii.lg),
+                  border: Border.all(color: colors.brandBorder),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.rlSpacing.md,
+                    vertical: context.rlSpacing.sm,
+                  ),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Confirmation: ',
+                          style: context.rlText.bodySm.copyWith(
+                            color: colors.brandSoft,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        TextSpan(
+                          text: item.$4,
+                          style: context.rlText.bodySm.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],

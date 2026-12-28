@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:rootlearn_stocks/core/theme/rl_motion.dart';
 import 'package:rootlearn_stocks/core/theme/rl_radii.dart';
 import 'package:rootlearn_stocks/core/theme/rl_theme.dart';
+import 'package:rootlearn_stocks/ui/rl_motion_effects.dart';
 
 class RlFeedbackBanner extends StatefulWidget {
   const new({
@@ -21,14 +22,12 @@ class RlFeedbackBanner extends StatefulWidget {
 }
 
 class _RlFeedbackBannerState extends State<RlFeedbackBanner>
-    with TickerProviderStateMixin {
-  late final AnimationController _enter;
+    with SingleTickerProviderStateMixin {
   late final AnimationController _ring;
 
   @override
   void initState() {
     super.initState();
-    _enter = AnimationController(vsync: this);
     _ring = AnimationController(vsync: this);
   }
 
@@ -36,11 +35,7 @@ class _RlFeedbackBannerState extends State<RlFeedbackBanner>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final motion = context.rlMotion;
-    _enter.duration = RLMotion.respectMotion(context, motion.slow);
     _ring.duration = motion.ringOnce;
-    if (_enter.value == 0) {
-      _enter.forward();
-    }
     if (widget.correct && !RLMotion.reduced(context) && _ring.value == 0) {
       _ring.forward();
     }
@@ -48,7 +43,6 @@ class _RlFeedbackBannerState extends State<RlFeedbackBanner>
 
   @override
   void dispose() {
-    _enter.dispose();
     _ring.dispose();
     super.dispose();
   }
@@ -193,22 +187,6 @@ class _RlFeedbackBannerState extends State<RlFeedbackBanner>
       ),
     );
 
-    if (RLMotion.reduced(context)) {
-      return FadeTransition(opacity: _enter, child: banner);
-    }
-    return AnimatedBuilder(
-      animation: _enter,
-      builder: (context, child) {
-        final t = motion.spring.transform(_enter.value);
-        return Opacity(
-          opacity: _enter.value,
-          child: Transform.translate(
-            offset: Offset(0, motion.popOffset * (1 - t)),
-            child: child,
-          ),
-        );
-      },
-      child: banner,
-    );
+    return RlEnter(sheet: true, duration: motion.slow, child: banner);
   }
 }
